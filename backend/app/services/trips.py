@@ -30,3 +30,32 @@ def save_trip(doc: Dict[str, Any]) -> None:
 
 def get_trip_by_id(trip_id: str) -> Optional[dict]:
     return db["trips"].find_one({"trip_id": trip_id}, {"_id": 0})
+
+def set_trip_status(trip_id: str, status: str) -> None:
+    db["trips"].update_one(
+        {"trip_id": trip_id},
+        {"$set": {"status": status, "updated_at": datetime.now(timezone.utc)}},
+    )
+
+
+def get_pois_cache(cache_key: str) -> Optional[dict]:
+    return db["pois_cache"].find_one({"cache_key": cache_key}, {"_id": 0})
+
+
+def save_pois_cache(cache_key: str, payload: dict) -> None:
+    payload["cache_key"] = cache_key
+    payload["cached_at"] = datetime.now(timezone.utc)
+    db["pois_cache"].replace_one({"cache_key": cache_key}, payload, upsert=True)
+
+
+def save_trip_pois(trip_id: str, pois: list[dict]) -> None:
+    doc = {
+        "trip_id": trip_id,
+        "pois": pois,
+        "updated_at": datetime.now(timezone.utc),
+    }
+    db["trip_pois"].replace_one({"trip_id": trip_id}, doc, upsert=True)
+
+
+def get_trip_pois(trip_id: str) -> Optional[dict]:
+    return db["trip_pois"].find_one({"trip_id": trip_id}, {"_id": 0})
