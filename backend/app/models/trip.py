@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 from typing import List, Optional
+from datetime import datetime
 
 
 class TripCreateRequest(BaseModel):
@@ -15,3 +16,15 @@ class TripCreateResponse(BaseModel):
     lon: float
     days: int
     interests: List[str]
+
+
+class TripResponse(BaseModel):
+    trip_id: str
+    destination: str
+    lat: float
+    lon: float
+    days: int
+    interests: List[str]
+    status: str
+    created_at: datetime
+    updated_at: datetime

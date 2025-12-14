@@ -1,9 +1,9 @@
 from fastapi import FastAPI, HTTPException
 from app.db.mongo import db
 
-from app.models.trip import TripCreateRequest, TripCreateResponse
+from app.models.trip import TripCreateRequest, TripCreateResponse, TripResponse
 from app.services.geocoding import geocode_destination, GeocodingError
-from app.services.trips import create_trip_doc, save_trip
+from app.services.trips import create_trip_doc, save_trip, get_trip_by_id
 
 app = FastAPI(title="Travel Planner TFM", version="0.1.0")
 
@@ -43,3 +43,12 @@ def create_trip(payload: TripCreateRequest):
         days=doc["days"],
         interests=doc["interests"],
     )
+
+@app.get("/trip/{trip_id}", response_model=TripResponse)
+def get_trip(trip_id: str):
+    trip = get_trip_by_id(trip_id)
+
+    if not trip:
+        raise HTTPException(status_code=404, detail="Viaje no encontrado")
+
+    return trip
