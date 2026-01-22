@@ -7,7 +7,7 @@ from app.services.trips import create_trip_doc, save_trip, get_trip_by_id
 
 from app.models.poi import POIListResponse
 from app.services.trips import get_trip_pois, save_trip_pois, set_trip_status, get_pois_cache, save_pois_cache
-from app.services.interest_mapping import interests_to_kinds
+from app.services.interest_mapping_osm import interests_to_overpass_filters
 from app.services.opentripmap import get_pois_radius, OpenTripMapError
 from app.services.poi_processing import normalize_pois, rank_and_limit
 
