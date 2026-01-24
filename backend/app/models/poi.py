@@ -1,15 +1,20 @@
 from pydantic import BaseModel, Field
-from typing import List, Optional
+from typing import Dict, List, Optional, Any
 
 
 class POI(BaseModel):
-    xid: str = Field(..., description="Identificador del POI en OpenTripMap")
+    id: str
     name: str
     lat: float
     lon: float
-    kinds: List[str] = Field(default_factory=list)
-    rate: Optional[int] = None  # OpenTripMap suele devolver rate (0..3), puede variar
-    category: Optional[str] = None  # categoría principal según intereses (opcional)
+    tags: Dict[str, Any] = Field(default_factory=dict)
+
+    # campos de scoring (opcionales)
+    distance_km: Optional[float] = None
+    distance_score: Optional[float] = None
+    interest_score: Optional[float] = None
+    completeness_score: Optional[float] = None
+    final_score: Optional[float] = None
 
 
 class POIListResponse(BaseModel):
@@ -17,4 +22,5 @@ class POIListResponse(BaseModel):
     destination: str
     radius_m: int
     pois: List[POI]
-    source: str  # "cache" o "api"
+    source: str  # "trip_store" | "cache" | "overpass"
+
