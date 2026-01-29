@@ -79,3 +79,30 @@ def save_trip_pois_selected(trip_id: str, pois_selected: list[dict]) -> None:
         {"$set": {"pois_selected": pois_selected, "pois": pois_selected, "updated_at": datetime.now(timezone.utc)}},
         upsert=True,
     )
+
+def add_seen_ids(trip_id: str, ids: list[str]) -> None:
+    db["trip_pois"].update_one(
+        {"trip_id": trip_id},
+        {"$addToSet": {"seen_ids": {"$each": ids}}},
+        upsert=True,
+    )
+
+def replace_selected_poi(trip_id: str, discard_id: str, new_poi: dict) -> None:
+    doc = db["trip_pois"].find_one({"trip_id": trip_id}, {"_id": 0}) or {}
+    selected = doc.get("pois_selected") or doc.get("pois") or []
+    # reemplazar si existe
+    replaced = False
+    for i, p in enumerate(selected):
+        if p.get("id") == discard_id:
+            selected[i] = new_poi
+            replaced = True
+            break
+    if not replaced:
+        selected.append(new_poi)
+
+    db["trip_pois"].update_one(
+        {"trip_id": trip_id},
+        {"$set": {"pois_selected": selected, "pois": selected}},
+        upsert=True,
+    )
+

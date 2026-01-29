@@ -1,7 +1,11 @@
 import requests
 from typing import List, Tuple
 
-OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+OVERPASS_URLS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.openstreetmap.ru/api/interpreter",
+]
 
 
 class OverpassError(Exception):
@@ -44,10 +48,18 @@ out center tags;
 
 
 def run_overpass_query(query: str) -> dict:
-    try:
-        r = requests.post(OVERPASS_URL, data=query.encode("utf-8"), timeout=60)
-        if r.status_code != 200:
-            raise OverpassError(f"Overpass HTTP {r.status_code}: {r.text[:200]}")
-        return r.json()
-    except requests.RequestException as e:
-        raise OverpassError(f"Error de red consultando Overpass: {e}")
+    last_error = None
+
+    for url in OVERPASS_URLS:
+        try:
+            r = requests.post(url, data=query.encode("utf-8"), timeout=90)
+            if r.status_code == 200:
+                return r.json()
+
+            # 504/429 suelen ser sobrecarga
+            last_error = f"{url} -> HTTP {r.status_code}: {r.text[:200]}"
+
+        except requests.RequestException as e:
+            last_error = f"{url} -> {e}"
+
+    raise OverpassError(f"Overpass fallo en todos los servidores. Último error: {last_error}")
