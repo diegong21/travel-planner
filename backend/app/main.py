@@ -20,6 +20,9 @@ from app.services.poi_processing import normalize_pois, rank_and_limit
 from app.services.overpass import build_overpass_query, run_overpass_query, OverpassError
 from app.services.overpass_normalizer import normalize_overpass_elements
 from app.services.scoring_final import score_pois, sort_and_limit
+from app.models.poi_selection import POISelectionRequest, POISelectionResponse
+from app.services.trips import get_trip_pois, save_trip_pois_all, save_trip_pois_selected
+
 
 
 app = FastAPI(title="Travel Planner TFM", version="0.1.0")
@@ -143,7 +146,8 @@ def get_trip_pois_endpoint(trip_id: str, radius_m: int = 7000, limit: int = 60):
 
     # 5) Guardar cache + asociar al viaje
     save_pois_cache(cache_key, {"pois": pois})
-    save_trip_pois(trip_id, pois)
+    save_trip_pois_all(trip_id, pois)       # <-- nuevos "candidatos"
+    save_trip_pois(trip_id, pois)           # <-- si quieres mantener compatibilidad actual
     set_trip_status(trip_id, "pois_loaded")
 
     return {
@@ -153,3 +157,60 @@ def get_trip_pois_endpoint(trip_id: str, radius_m: int = 7000, limit: int = 60):
         "pois": pois,
         "source": "overpass",
     }
+
+@app.put("/trip/{trip_id}/pois", response_model=POISelectionResponse)
+def put_trip_pois_selection(trip_id: str, payload: POISelectionRequest):
+    trip = get_trip_by_id(trip_id)
+    if not trip:
+        raise HTTPException(status_code=404, detail="Viaje no encontrado")
+
+    doc = get_trip_pois(trip_id)
+    if not doc or (not doc.get("pois") and not doc.get("pois_all")):
+        # El usuario debe haber llamado antes a GET /pois
+        raise HTTPException(
+            status_code=409,
+            detail="No hay POIs candidatos guardados. Llama primero a GET /trip/{trip_id}/pois",
+        )
+
+    # POIs candidatos: preferimos pois_all si existe; si no, usamos pois
+    candidate_pois = doc.get("pois_all") or doc.get("pois") or []
+    candidate_by_id = {p.get("id"): p for p in candidate_pois if p.get("id")}
+
+    # Permitir añadir POIs manuales (opcional)
+    if payload.added_pois:
+        for p in payload.added_pois:
+            candidate_by_id[p.id] = p.model_dump()
+
+    # Validar selected_ids
+    selected = []
+    missing = []
+    for pid in payload.selected_ids:
+        if pid in candidate_by_id:
+            selected.append(candidate_by_id[pid])
+        else:
+            missing.append(pid)
+
+    if missing:
+        raise HTTPException(
+            status_code=400,
+            detail={
+                "message": "Hay IDs seleccionados que no existen en los POIs candidatos",
+                "missing_ids": missing[:20],  # limitamos para no devolver una lista enorme
+            },
+        )
+
+    # Asegurar que quedan guardados los candidatos (pois_all) para futuras ediciones
+    if not doc.get("pois_all"):
+        save_trip_pois_all(trip_id, candidate_pois)
+
+    # Guardar selección final
+    save_trip_pois_selected(trip_id, selected)
+    set_trip_status(trip_id, "pois_selected")
+
+    return {
+        "trip_id": trip_id,
+        "selected_count": len(selected),
+        "pois": selected,
+        "message": "Selección de POIs guardada correctamente",
+    }
+

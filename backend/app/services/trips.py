@@ -59,3 +59,23 @@ def save_trip_pois(trip_id: str, pois: list[dict]) -> None:
 
 def get_trip_pois(trip_id: str) -> Optional[dict]:
     return db["trip_pois"].find_one({"trip_id": trip_id}, {"_id": 0})
+
+def save_trip_pois_all(trip_id: str, pois: list[dict]) -> None:
+    db["trip_pois"].update_one(
+        {"trip_id": trip_id},
+        {"$set": {"pois_all": pois, "updated_at": datetime.now(timezone.utc)}},
+        upsert=True,
+    )
+
+
+def save_trip_pois_selected(trip_id: str, pois_selected: list[dict]) -> None:
+    """
+    Guarda la selección final.
+    Por compatibilidad, también guardamos 'pois' = pois_selected
+    para que el resto del flujo use el campo estándar 'pois'.
+    """
+    db["trip_pois"].update_one(
+        {"trip_id": trip_id},
+        {"$set": {"pois_selected": pois_selected, "pois": pois_selected, "updated_at": datetime.now(timezone.utc)}},
+        upsert=True,
+    )
