@@ -106,3 +106,13 @@ def replace_selected_poi(trip_id: str, discard_id: str, new_poi: dict) -> None:
         upsert=True,
     )
 
+def save_trip_schedule(trip_id: str, schedule: dict) -> None:
+    db["trip_schedule"].update_one(
+        {"trip_id": trip_id},
+        {"$set": {**schedule, "updated_at": datetime.now(timezone.utc)}},
+        upsert=True,
+    )
+
+
+def get_trip_schedule(trip_id: str) -> dict | None:
+    return db["trip_schedule"].find_one({"trip_id": trip_id}, {"_id": 0})

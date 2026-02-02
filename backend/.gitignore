@@ -1,0 +1,9 @@
+# Entornos
+.env
+.env.*
+*.env
+
+# Python
+__pycache__/
+.venv/
+venv/

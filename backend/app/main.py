@@ -25,6 +25,8 @@ from app.services.trips import get_trip_pois, save_trip_pois_all, save_trip_pois
 from app.models.poi_reroll import POIRerollRequest, POIRerollResponse
 from app.services.trips import add_seen_ids, replace_selected_poi
 from app.services.similarity import tags_to_set, jaccard
+from app.services.clustering import cluster_pois_by_days
+from app.services.trips import save_trip_schedule, get_trip_schedule
 
 
 
@@ -300,4 +302,44 @@ def reroll_poi(trip_id: str, payload: POIRerollRequest):
         "suggested_poi": suggested,
         "excluded_count": len(exclude_ids),
         "source": "overpass",
+    }
+
+
+@app.post("/trip/{trip_id}/schedule/cluster")
+def cluster_schedule_endpoint(trip_id: str):
+    trip = get_trip_by_id(trip_id)
+    if not trip:
+        raise HTTPException(status_code=404, detail="Viaje no encontrado")
+
+    doc = get_trip_pois(trip_id)
+    if not doc:
+        raise HTTPException(status_code=409, detail="No hay POIs guardados. Llama primero a /trip/{trip_id}/pois")
+
+    # Preferimos la selección final si existe
+    pois = doc.get("pois_selected") or doc.get("pois") or []
+    if not pois:
+        raise HTTPException(status_code=409, detail="No hay POIs para agrupar")
+
+    days = int(trip.get("days", 1))
+    clustered = cluster_pois_by_days(pois, days=days)
+
+    # Construir estructura por días
+    by_day = {str(d): [] for d in range(1, days + 1)}
+    for p in clustered:
+        by_day[str(p["day"])].append(p)
+
+    schedule = {
+        "trip_id": trip_id,
+        "days": days,
+        "by_day": by_day,
+    }
+    save_trip_schedule(trip_id, schedule)
+    set_trip_status(trip_id, "clustered")
+
+    return {
+        "trip_id": trip_id,
+        "days": days,
+        "counts": {str(d): len(by_day[str(d)]) for d in range(1, days + 1)},
+        "by_day": by_day,
+        "source": "kmeans",
     }
