@@ -33,6 +33,9 @@ from app.services.schedule_optimizer import (
     optimize_routes_within_days,
     build_schedule_summary,
 )
+from app.models.trip_state import TripStateResponse
+from app.services.trips import get_trip_schedule
+
 
 
 
@@ -391,3 +394,53 @@ def optimize_schedule_endpoint(trip_id: str):
         "source": "reorder+nearest_neighbor",
     }
 
+@app.get("/trip/{trip_id}/state", response_model=TripStateResponse)
+def get_trip_state(trip_id: str):
+    trip = get_trip_by_id(trip_id)
+    if not trip:
+        raise HTTPException(status_code=404, detail="Viaje no encontrado")
+
+    pois_doc = get_trip_pois(trip_id) or {}
+    schedule = get_trip_schedule(trip_id)
+
+    # Candidatos: priorizamos pois_all si existe; si no, pois
+    pois_candidates = pois_doc.get("pois_all") or pois_doc.get("pois") or []
+
+    # Seleccionados: si existe pois_selected, si no (aún) vacío
+    pois_selected = pois_doc.get("pois_selected") or []
+    if not pois_selected and pois_doc.get("selection_locked"):
+        # opcional si tienes un flag; si no, ignora
+        pois_selected = pois_doc.get("pois") or []
+
+    # UI flags para el frontend
+    has_candidates = len(pois_candidates) > 0
+    has_selected = len(pois_selected) > 0
+    has_schedule = bool(schedule and schedule.get("by_day"))
+    is_optimized = bool(schedule and schedule.get("optimized") is True)
+
+    ui = {
+        "has_candidates": has_candidates,
+        "has_selected": has_selected,
+        "has_schedule": has_schedule,
+        "is_optimized": is_optimized,
+
+        # botones / acciones
+        "can_generate_pois": True,                 # siempre (GET /pois)
+        "can_reroll": has_candidates,              # reroll requiere pool
+        "can_save_selection": has_candidates,      # PUT /pois
+        "can_cluster": has_selected,               # cluster tras seleccionar
+        "can_optimize": has_schedule and not is_optimized,  # optimize tras cluster
+        "can_show_route": is_optimized,            # mostrar rutas ya optimizadas
+    }
+
+    # Devuelve un trip "limpio" (sin _id)
+    trip_public = {k: v for k, v in trip.items() if k != "_id"}
+
+    return {
+        "trip_id": trip_id,
+        "trip": trip_public,
+        "pois_candidates": pois_candidates,
+        "pois_selected": pois_selected,
+        "schedule": schedule,
+        "ui": ui,
+    }
