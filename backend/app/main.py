@@ -27,6 +27,12 @@ from app.services.trips import add_seen_ids, replace_selected_poi
 from app.services.similarity import tags_to_set, jaccard
 from app.services.clustering import cluster_pois_by_days
 from app.services.trips import save_trip_schedule, get_trip_schedule
+from app.services.trips import get_trip_schedule, save_trip_schedule
+from app.services.schedule_optimizer import (
+    reorder_days_by_proximity_to_center,
+    optimize_routes_within_days,
+    build_schedule_summary,
+)
 
 
 
@@ -343,3 +349,45 @@ def cluster_schedule_endpoint(trip_id: str):
         "by_day": by_day,
         "source": "kmeans",
     }
+
+@app.post("/trip/{trip_id}/schedule/optimize")
+def optimize_schedule_endpoint(trip_id: str):
+    trip = get_trip_by_id(trip_id)
+    if not trip:
+        raise HTTPException(status_code=404, detail="Viaje no encontrado")
+
+    schedule = get_trip_schedule(trip_id)
+    if not schedule or not schedule.get("by_day"):
+        raise HTTPException(status_code=409, detail="No hay schedule. Ejecuta primero /schedule/cluster")
+
+    by_day = schedule["by_day"]
+
+    # 1) Reordenar días para que el día 1 sea el más céntrico
+    by_day = reorder_days_by_proximity_to_center(by_day, trip["lat"], trip["lon"])
+
+    # 2) Optimizar orden de visita dentro de cada día
+    by_day = optimize_routes_within_days(by_day, trip["lat"], trip["lon"])
+
+    # 3) Resumen (distancias aprox por día)
+    summary = build_schedule_summary(by_day, trip["lat"], trip["lon"])
+
+    new_schedule = {
+        "trip_id": trip_id,
+        "days": schedule.get("days", trip.get("days", 1)),
+        "by_day": by_day,
+        "summary": summary,
+        "optimized": True,
+    }
+
+    save_trip_schedule(trip_id, new_schedule)
+    set_trip_status(trip_id, "scheduled")
+
+    return {
+        "trip_id": trip_id,
+        "days": new_schedule["days"],
+        "by_day": by_day,
+        "summary": summary,
+        "optimized": True,
+        "source": "reorder+nearest_neighbor",
+    }
+
