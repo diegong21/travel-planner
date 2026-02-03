@@ -3,20 +3,25 @@ from app.db.mongo import db
 
 from app.models.trip import TripCreateRequest, TripCreateResponse, TripResponse
 from app.services.geocoding import geocode_destination, GeocodingError
-from app.services.trips import create_trip_doc, save_trip, get_trip_by_id
 
 from app.models.poi import POIListResponse
 from app.services.trips import (
+    create_trip_doc,
+    save_trip,
     get_trip_by_id,
     get_trip_pois,
     save_trip_pois,
+    save_trip_pois_selected,
+    add_seen_ids,
+    replace_selected_poi,
     set_trip_status,
     get_pois_cache,
     save_pois_cache,
+    save_trip_schedule,
+    get_trip_schedule,
 )
+
 from app.services.interest_mapping_osm import interests_to_overpass_filters
-from app.services.opentripmap import get_pois_radius, OpenTripMapError
-from app.services.poi_processing import normalize_pois, rank_and_limit
 from app.services.overpass import build_overpass_query, run_overpass_query, OverpassError
 from app.services.overpass_normalizer import normalize_overpass_elements
 from app.services.scoring_final import score_pois, sort_and_limit
@@ -26,15 +31,13 @@ from app.models.poi_reroll import POIRerollRequest, POIRerollResponse
 from app.services.trips import add_seen_ids, replace_selected_poi
 from app.services.similarity import tags_to_set, jaccard
 from app.services.clustering import cluster_pois_by_days
-from app.services.trips import save_trip_schedule, get_trip_schedule
-from app.services.trips import get_trip_schedule, save_trip_schedule
 from app.services.schedule_optimizer import (
     reorder_days_by_proximity_to_center,
     optimize_routes_within_days,
     build_schedule_summary,
 )
 from app.models.trip_state import TripStateResponse
-from app.services.trips import get_trip_schedule
+
 
 
 
