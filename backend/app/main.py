@@ -37,6 +37,8 @@ from app.services.schedule_optimizer import (
     build_schedule_summary,
 )
 from app.models.trip_state import TripStateResponse
+from fastapi.middleware.cors import CORSMiddleware
+
 
 
 
@@ -44,6 +46,15 @@ from app.models.trip_state import TripStateResponse
 
 
 app = FastAPI(title="Travel Planner TFM", version="0.1.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.get("/health")
