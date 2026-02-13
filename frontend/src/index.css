@@ -11,7 +11,15 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  --bg: #0b0c0f;         /* fondo oscuro neutro */
+  --panel: #111318;      /* panel */
+  --text: #e7e7e7;       /* texto principal */
+  --muted: #a8a8a8;      /* texto secundario */
+  --border: #24262d;     /* bordes suaves */
+  --accent: #d6d6d6;     /* acento minimalista (casi blanco) */
 }
+
+*{ box-sizing: border-box; }
 
 a {
   font-weight: 500;
@@ -28,6 +36,14 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
 }
 
 h1 {

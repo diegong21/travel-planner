@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiFetch } from "../api/client";
+import AppShell from "../components/AppShell";
 
 const INTERESTS = [
   { id: "arte", label: "Arte" },
@@ -68,14 +69,15 @@ export default function Home() {
   }
 
   return (
-    <div style={styles.page}>
-      <div style={styles.card}>
-        <div style={{ marginBottom: 18 }}>
-          <div style={styles.badge}>Travel Planner</div>
+    <AppShell
+      title="Travel Planner"
+      subtitle="Crea un viaje indicando destino, días e intereses."
+    >
+      <div style={{ display: "grid", gap: 14 }}>
+        <div>
           <h1 style={styles.h1}>Planifica un viaje a tu medida</h1>
           <p style={styles.p}>
-            Introduce destino, duración e intereses. Generaremos un viaje con puntos de
-            interés para seleccionar y optimizar.
+            Genera un viaje, revisa puntos de interés y optimiza la ruta por días.
           </p>
         </div>
 
@@ -124,8 +126,10 @@ export default function Home() {
                 );
               })}
             </div>
+
             <div style={styles.helper}>
-              Seleccionados: <span style={styles.helperStrong}>{selectedLabels}</span>
+              Seleccionados:{" "}
+              <span style={styles.helperStrong}>{selectedLabels || "—"}</span>
             </div>
           </div>
 
@@ -140,92 +144,69 @@ export default function Home() {
           </div>
         </form>
       </div>
-    </div>
+    </AppShell>
   );
 }
 
 const styles = {
-  page: {
-    minHeight: "100vh",
-    display: "grid",
-    placeItems: "center",
-    padding: 18,
-    background:
-      "radial-gradient(1200px 600px at 20% 10%, rgba(99,102,241,0.25), transparent 60%), radial-gradient(900px 500px at 90% 30%, rgba(16,185,129,0.18), transparent 55%), #0b0f19",
-    color: "#e5e7eb",
-    fontFamily:
-      'ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"',
-  },
-  card: {
-    width: "100%",
-    maxWidth: 860,
-    borderRadius: 18,
-    padding: 24,
-    background: "rgba(255,255,255,0.04)",
-    border: "1px solid rgba(255,255,255,0.10)",
-    boxShadow: "0 18px 40px rgba(0,0,0,0.35)",
-    backdropFilter: "blur(10px)",
-  },
-  badge: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: 8,
-    padding: "6px 10px",
-    borderRadius: 999,
-    border: "1px solid rgba(255,255,255,0.14)",
-    background: "rgba(255,255,255,0.06)",
-    fontSize: 12,
-    letterSpacing: 0.4,
-    textTransform: "uppercase",
-  },
-  h1: { margin: "12px 0 6px", fontSize: 34, lineHeight: 1.12 },
-  p: { margin: 0, color: "rgba(229,231,235,0.78)", maxWidth: 720 },
-  form: { display: "grid", gap: 16, marginTop: 18 },
+  h1: { margin: 0, fontSize: 28, lineHeight: 1.15, color: "var(--text)" },
+  p: { margin: "8px 0 0", color: "var(--muted)", fontSize: 14, maxWidth: 700 },
+
+  form: { display: "grid", gap: 14 },
   row: { display: "grid", gridTemplateColumns: "2fr 1fr", gap: 12 },
-  label: { display: "grid", gap: 6, fontSize: 13, color: "rgba(229,231,235,0.85)" },
+
+  label: { display: "grid", gap: 6, fontSize: 13, color: "var(--muted)" },
+
   input: {
     padding: "10px 12px",
-    borderRadius: 12,
-    border: "1px solid rgba(255,255,255,0.14)",
-    background: "rgba(0,0,0,0.25)",
-    color: "#e5e7eb",
+    borderRadius: 10,
+    border: "1px solid var(--border)",
+    background: "#0f1116",
+    color: "var(--text)",
     outline: "none",
   },
-  chips: { display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 },
+
+  chips: { display: "flex", flexWrap: "wrap", gap: 8, marginTop: 6 },
+
   chip: {
-    padding: "8px 12px",
+    padding: "7px 10px",
     borderRadius: 999,
-    border: "1px solid rgba(255,255,255,0.14)",
-    background: "rgba(255,255,255,0.06)",
-    color: "#e5e7eb",
+    border: "1px solid var(--border)",
+    background: "transparent",
+    color: "var(--text)",
     cursor: "pointer",
-  },
-  chipActive: {
-    border: "1px solid rgba(99,102,241,0.55)",
-    background: "rgba(99,102,241,0.18)",
-  },
-  helper: { marginTop: 10, fontSize: 13, color: "rgba(229,231,235,0.70)" },
-  helperStrong: { color: "rgba(229,231,235,0.92)" },
-  error: {
-    padding: 12,
-    borderRadius: 12,
-    border: "1px solid rgba(239,68,68,0.40)",
-    background: "rgba(239,68,68,0.12)",
-    color: "#fecaca",
     fontSize: 13,
   },
+  chipActive: {
+    background: "rgba(255,255,255,0.08)",
+    border: "1px solid rgba(255,255,255,0.22)",
+  },
+
+  helper: { marginTop: 10, fontSize: 12, color: "var(--muted)" },
+  helperStrong: { color: "var(--text)" },
+
+  error: {
+    padding: 12,
+    borderRadius: 10,
+    border: "1px solid rgba(255,80,80,0.35)",
+    background: "rgba(255,80,80,0.08)",
+    color: "rgba(255,200,200,0.95)",
+    fontSize: 13,
+  },
+
   cta: {
-    padding: "12px 14px",
-    borderRadius: 12,
-    border: "1px solid rgba(255,255,255,0.14)",
-    background: "rgba(255,255,255,0.10)",
-    color: "#e5e7eb",
+    padding: "10px 12px",
+    borderRadius: 10,
+    border: "1px solid var(--border)",
+    background: "rgba(255,255,255,0.06)",
+    color: "var(--text)",
     cursor: "pointer",
     fontWeight: 600,
   },
+
   footerNote: {
-    marginTop: 6,
+    marginTop: 4,
     fontSize: 12,
-    color: "rgba(229,231,235,0.55)",
+    color: "var(--muted)",
   },
 };
