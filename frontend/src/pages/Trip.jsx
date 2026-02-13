@@ -1,11 +1,413 @@
-import { useParams } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import AppShell from "../components/AppShell";
+import { apiFetch } from "../api/client";
+
+function getPoiScore(poi) {
+  // intenta varios nombres típicos
+  const v =
+    poi.final_score ??
+    poi.score ??
+    poi.total_score ??
+    poi.rank_score ??
+    null;
+  return typeof v === "number" ? v : null;
+}
+
+function getPoiInterest(poi) {
+  // campo que indique el interés por el cual fue seleccionado
+  return (
+    poi.matched_interest ??
+    poi.interest ??
+    poi.reason_interest ??
+    poi.best_interest ??
+    poi.category_interest ??
+    null
+  );
+}
 
 export default function Trip() {
   const { tripId } = useParams();
+
+  const [state, setState] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  // selección local de ids (checkboxes)
+  const [selectedIds, setSelectedIds] = useState(new Set());
+
+  async function loadState() {
+    const data = await apiFetch(`/trip/${tripId}/state`);
+    setState(data);
+
+    // si ya hay seleccionados en backend, inicializa checkboxes
+    const initial = new Set((data.pois_selected || []).map((p) => p.id));
+    setSelectedIds(initial);
+    return data;
+  }
+
+  async function ensurePois(data) {
+    const days = Number(data?.trip?.days || 1);
+    const limit = Math.max(10, days * 10);
+
+    const hasCandidates = (data?.pois_candidates || []).length > 0;
+    if (hasCandidates) return;
+
+    // autogenerar POIs
+    await apiFetch(`/trip/${tripId}/pois?radius_m=7000&limit=${limit}`);
+  }
+
+  useEffect(() => {
+    let mounted = true;
+
+    (async () => {
+      try {
+        setError("");
+        setLoading(true);
+
+        const data = await loadState();
+        await ensurePois(data);
+
+        if (mounted) {
+          await loadState(); // refresca tras generación
+        }
+      } catch (e) {
+        if (mounted) setError(e.message || "Error cargando el viaje");
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    })();
+
+    return () => {
+      mounted = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tripId]);
+
+  const trip = state?.trip;
+  const candidates = state?.pois_candidates || [];
+
+  // límite visual (por si backend devuelve más)
+  const maxCandidates = useMemo(() => {
+    const days = Number(trip?.days || 1);
+    return Math.max(10, days * 15);
+  }, [trip?.days]);
+
+  const visibleCandidates = candidates.slice(0, maxCandidates);
+
+  function toggleSelected(poiId) {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(poiId)) next.delete(poiId);
+      else next.add(poiId);
+      return next;
+    });
+  }
+
+  async function saveSelection() {
+    try {
+      setBusy(true);
+      setError("");
+      await apiFetch(`/trip/${tripId}/pois`, {
+        method: "PUT",
+        body: JSON.stringify({
+          selected_ids: Array.from(selectedIds),
+        }),
+      });
+      await loadState();
+    } catch (e) {
+      setError(e.message || "Error guardando la selección");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function rerollPoi(poiId) {
+    // Regla: reroll solo si NO está seleccionado
+    if (selectedIds.has(poiId)) return;
+
+    try {
+      setBusy(true);
+      setError("");
+
+      await apiFetch(`/trip/${tripId}/pois/reroll`, {
+        method: "POST",
+        body: JSON.stringify({
+          discard_id: poiId,
+          radius_m: 7000,
+          apply: true, // reemplaza el POI en candidatos en backend
+        }),
+      });
+
+      await loadState();
+    } catch (e) {
+      setError(e.message || "Error haciendo reroll");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (loading) {
+    return (
+      <AppShell title="Travel Planner" subtitle="Cargando viaje...">
+        <p style={{ color: "var(--muted)" }}>Cargando estado del viaje...</p>
+      </AppShell>
+    );
+  }
+
+  if (error && !state) {
+    return (
+      <AppShell title="Travel Planner" subtitle="Error">
+        <p style={{ color: "rgba(255,200,200,0.95)" }}>{error}</p>
+        <Link to="/" style={{ color: "var(--text)" }}>
+          Volver
+        </Link>
+      </AppShell>
+    );
+  }
+
   return (
-    <div style={{ padding: 24 }}>
-      <h1>Trip</h1>
-      <p>tripId: {tripId}</p>
-    </div>
+    <AppShell
+      title="Travel Planner"
+      subtitle={
+        trip
+          ? `${trip.destination} · ${trip.days} días · ${(trip.interests || []).join(", ")}`
+          : ""
+      }
+    >
+      <div style={styles.layout}>
+        {/* Columna lista */}
+        <section style={styles.left}>
+          <div style={styles.headerRow}>
+            <div>
+              <div style={styles.h2}>Puntos de interés</div>
+              <div style={styles.small}>
+                Mostrando {visibleCandidates.length} de {maxCandidates} candidatos
+              </div>
+            </div>
+
+            <button
+              onClick={saveSelection}
+              disabled={busy || visibleCandidates.length === 0}
+              style={{ ...styles.button, opacity: busy ? 0.6 : 1 }}
+              title="Guardar selección final"
+            >
+              {busy ? "Guardando..." : "Guardar selección"}
+            </button>
+          </div>
+
+          {error ? <div style={styles.error}>{error}</div> : null}
+
+          {visibleCandidates.length === 0 ? (
+            <div style={styles.empty}>
+              No se han encontrado POIs. Prueba con otro destino o ajusta intereses.
+            </div>
+          ) : (
+            <ul style={styles.list}>
+              {visibleCandidates.map((poi) => {
+                const checked = selectedIds.has(poi.id);
+                const score = getPoiScore(poi);
+                const interest = getPoiInterest(poi);
+
+                return (
+                  <li key={poi.id} style={styles.item}>
+                    <button
+                      type="button"
+                      onClick={() => toggleSelected(poi.id)}
+                      style={{
+                        ...styles.checkbox,
+                        ...(checked ? styles.checkboxOn : {}),
+                      }}
+                      aria-label={checked ? "Seleccionado" : "No seleccionado"}
+                    >
+                      {checked && <span style={styles.checkmark}>✓</span>}
+                    </button>
+
+                    <div style={styles.itemBody}>
+                      <div style={styles.itemTop}>
+                        <div style={styles.name}>
+                          {poi.name || "(sin nombre)"}
+                        </div>
+
+                        <div style={styles.meta}>
+                          <span style={styles.pill}>
+                            Score:{" "}
+                            <strong>
+                              {score !== null ? score.toFixed(3) : "—"}
+                            </strong>
+                          </span>
+
+                          <span style={styles.pill}>
+                            Interés:{" "}
+                            <strong>{interest ? String(interest) : "—"}</strong>
+                          </span>
+                        </div>
+                      </div>
+
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+
+        {/* Columna mapa (placeholder) */}
+        <section style={styles.right}>
+          <div style={styles.h2}>Mapa</div>
+          <div style={styles.mapPlaceholder}>
+            (Siguiente paso) Aquí pintaremos el mapa con los POIs.
+          </div>
+        </section>
+      </div>
+    </AppShell>
   );
 }
+
+const styles = {
+  layout: {
+    display: "grid",
+    gridTemplateColumns: "1.35fr 1fr",
+    gap: 14,
+  },
+  left: {
+    border: "1px solid var(--border)",
+    borderRadius: 12,
+    padding: 12,
+    background: "rgba(255,255,255,0.02)",
+  },
+  right: {
+    border: "1px solid var(--border)",
+    borderRadius: 12,
+    padding: 12,
+    background: "rgba(255,255,255,0.02)",
+    minHeight: 420,
+  },
+  headerRow: {
+    display: "flex",
+    justifyContent: "space-between",
+    gap: 12,
+    alignItems: "center",
+    marginBottom: 10,
+  },
+  h2: {
+    fontSize: 16,
+    fontWeight: 700,
+    color: "var(--text)",
+  },
+  small: {
+    fontSize: 12,
+    color: "var(--muted)",
+    marginTop: 4,
+  },
+  button: {
+    padding: "9px 10px",
+    borderRadius: 10,
+    border: "1px solid var(--border)",
+    background: "rgba(255,255,255,0.06)",
+    color: "var(--text)",
+    fontWeight: 600,
+  },
+  error: {
+    padding: 10,
+    borderRadius: 10,
+    border: "1px solid rgba(255,80,80,0.35)",
+    background: "rgba(255,80,80,0.08)",
+    color: "rgba(255,200,200,0.95)",
+    fontSize: 13,
+    marginBottom: 10,
+  },
+  empty: {
+    padding: 12,
+    borderRadius: 10,
+    border: "1px solid var(--border)",
+    color: "var(--muted)",
+    fontSize: 13,
+  },
+  list: {
+    listStyle: "none",
+    padding: 0,
+    margin: 0,
+    display: "grid",
+    gap: 10,
+    maxHeight: "60vh",
+    overflow: "auto",
+  },
+  item: {
+  display: "grid",
+  gridTemplateColumns: "36px 1fr",
+  alignItems: "center",
+  gap: 12,
+  padding: 12,
+  borderRadius: 12,
+  border: "1px solid var(--border)",
+  background: "rgba(0,0,0,0.18)",
+},
+
+  checkWrap: {
+    display: "flex",
+    alignItems: "flex-start",
+    paddingTop: 4,
+  },
+  itemBody: { display: "grid", gap: 8 },
+  itemTop: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 8,
+  },
+  name: { fontSize: 14, fontWeight: 700, color: "var(--text)" },
+  meta: { display: "flex", flexWrap: "wrap", gap: 8 },
+  pill: {
+    fontSize: 12,
+    color: "var(--muted)",
+    border: "1px solid var(--border)",
+    padding: "4px 8px",
+    borderRadius: 999,
+    background: "rgba(255,255,255,0.03)",
+  },
+  itemBottom: { display: "flex", justifyContent: "flex-end" },
+  linkButton: {
+    border: "1px solid var(--border)",
+    background: "transparent",
+    color: "var(--text)",
+    padding: "6px 10px",
+    borderRadius: 10,
+    fontSize: 12,
+  },
+  mapPlaceholder: {
+    marginTop: 10,
+    border: "1px dashed var(--border)",
+    borderRadius: 12,
+    minHeight: 360,
+    display: "grid",
+    placeItems: "center",
+    color: "var(--muted)",
+    fontSize: 13,
+  },
+  checkbox: {
+  width: 28,
+  height: 28,
+  borderRadius: 8,
+  border: "1px solid var(--border)",
+  background: "rgba(255,255,255,0.03)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  cursor: "pointer",
+  transition: "all 0.15s ease",
+},
+
+checkboxOn: {
+  background: "rgba(255,255,255,0.12)",
+  border: "1px solid rgba(255,255,255,0.25)",
+},
+
+checkmark: {
+  fontSize: 16,
+  lineHeight: 1,
+  fontWeight: 800,
+  transform: "translateY(-1px)",
+},
+
+};

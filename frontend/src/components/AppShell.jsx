@@ -47,7 +47,7 @@ const styles = {
   panel: {
     width: "100%",
     margin: "0 auto",
-    maxWidth: 920,
+    maxWidth: "90%",
     background: "var(--panel)",
     border: "1px solid var(--border)",
     borderRadius: 14,
