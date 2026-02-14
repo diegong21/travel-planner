@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import AppShell from "../components/AppShell";
 import { apiFetch } from "../api/client";
+import MapView from "../components/MapView";
+
 
 function getPoiScore(poi) {
   // intenta varios nombres típicos
@@ -33,6 +35,10 @@ export default function Trip() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [activePoiId, setActivePoiId] = useState(null);
+  const [focusPoi, setFocusPoi] = useState(null);
+  const poiRefs = useRef({});
+
 
   // selección local de ids (checkboxes)
   const [selectedIds, setSelectedIds] = useState(new Set());
@@ -167,6 +173,13 @@ export default function Trip() {
     );
   }
 
+  function handleMarkerClick(poiId) {
+  setActivePoiId(poiId);
+  const el = poiRefs.current[poiId];
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+
   return (
     <AppShell
       title="Travel Planner"
@@ -211,7 +224,20 @@ export default function Trip() {
                 const interest = getPoiInterest(poi);
 
                 return (
-                  <li key={poi.id} style={styles.item}>
+                  <li 
+                    key={poi.id} 
+                    style={{
+                      ...styles.item,
+                      ...(activePoiId === poi.id ? styles.itemActive : {}),
+                    }}
+                    onClick={() => {
+                      setActivePoiId(poi.id);
+                      setFocusPoi({ lat: poi.lat, lon: poi.lon });
+                    }}
+                    ref={(el) => {
+                      if (el) poiRefs.current[poi.id] = el;
+                    }}
+                    >
                     <button
                       type="button"
                       onClick={() => toggleSelected(poi.id)}
@@ -219,6 +245,7 @@ export default function Trip() {
                         ...styles.checkbox,
                         ...(checked ? styles.checkboxOn : {}),
                       }}
+                      
                       aria-label={checked ? "Seleccionado" : "No seleccionado"}
                     >
                       {checked && <span style={styles.checkmark}>✓</span>}
@@ -253,13 +280,24 @@ export default function Trip() {
           )}
         </section>
 
-        {/* Columna mapa (placeholder) */}
         <section style={styles.right}>
           <div style={styles.h2}>Mapa</div>
-          <div style={styles.mapPlaceholder}>
-            (Siguiente paso) Aquí pintaremos el mapa con los POIs.
+
+          <div style={styles.mapBox}>
+            {trip?.lat && trip?.lon ? (
+              <MapView
+                center={[trip.lat, trip.lon]}
+                pois={visibleCandidates}
+                selectedIds={selectedIds}
+                focusPoi={focusPoi}
+                onMarkerClick={handleMarkerClick}
+              />
+            ) : (
+              <div style={styles.mapPlaceholder}>No hay coordenadas del destino.</div>
+            )}
           </div>
         </section>
+
       </div>
     </AppShell>
   );
@@ -343,6 +381,7 @@ const styles = {
   borderRadius: 12,
   border: "1px solid var(--border)",
   background: "rgba(0,0,0,0.18)",
+  transition: "all 0.15s ease",   // 👈 NUEVO
 },
 
   checkWrap: {
@@ -409,5 +448,23 @@ checkmark: {
   fontWeight: 800,
   transform: "translateY(-1px)",
 },
+
+mapBox: {
+  marginTop: 10,
+  borderRadius: 12,
+  overflow: "hidden",
+  border: "1px solid var(--border)",
+  height: 420,
+},
+
+itemActive: {
+  border: "1px solid rgba(255,255,255,0.35)",
+  background: "rgba(255,255,255,0.08)",
+  boxShadow: "0 0 0 3px rgba(255,255,255,0.08)",
+  transform: "translateY(-1px)",
+},
+
+
+
 
 };

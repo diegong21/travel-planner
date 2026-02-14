@@ -21,7 +21,7 @@ export default function Home() {
 
   const [destination, setDestination] = useState("");
   const [days, setDays] = useState(3);
-  const [selected, setSelected] = useState(["arte", "gastronomia"]);
+  const [selected, setSelected] = useState(["arte", "historia"]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -44,8 +44,8 @@ export default function Home() {
       setError("Introduce un destino.");
       return;
     }
-    if (!Number(days) || Number(days) < 1) {
-      setError("El número de días debe ser >= 1.");
+    if (!Number(days) || Number(days) < 1 || Number(days) > 7) {
+      setError("El número de días debe ser entre 1 y 7.");
       return;
     }
 
