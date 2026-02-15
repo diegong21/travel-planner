@@ -1,4 +1,4 @@
-export default function AppShell({ title, subtitle, children }) {
+export default function AppShell({ title, subtitle, children, fullHeight = false }) {
   return (
     <div style={styles.page}>
       <header style={styles.header}>
@@ -8,8 +8,8 @@ export default function AppShell({ title, subtitle, children }) {
         </div>
       </header>
 
-      <main style={styles.main}>
-        <div style={styles.panel}>{children}</div>
+      <main style={fullHeight ? styles.mainFull : styles.mainCentered}>
+        <div style={fullHeight ? styles.panelFull : styles.panel}>{children}</div>
       </main>
     </div>
   );

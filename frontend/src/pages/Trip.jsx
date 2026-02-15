@@ -37,11 +37,14 @@ export default function Trip() {
   const [error, setError] = useState("");
   const [activePoiId, setActivePoiId] = useState(null);
   const [focusPoi, setFocusPoi] = useState(null);
+  const [focusPoiId, setFocusPoiId] = useState(null);
   const poiRefs = useRef({});
+
 
 
   // selección local de ids (checkboxes)
   const [selectedIds, setSelectedIds] = useState(new Set());
+  const selectedCount = selectedIds.size;
 
   async function loadState() {
     const data = await apiFetch(`/trip/${tripId}/state`);
@@ -55,7 +58,7 @@ export default function Trip() {
 
   async function ensurePois(data) {
     const days = Number(data?.trip?.days || 1);
-    const limit = Math.max(10, days * 10);
+    const limit = Math.max(10, days * 15);
 
     const hasCandidates = (data?.pois_candidates || []).length > 0;
     if (hasCandidates) return;
@@ -100,7 +103,7 @@ export default function Trip() {
     return Math.max(10, days * 15);
   }, [trip?.days]);
 
-  const visibleCandidates = candidates.slice(0, maxCandidates);
+  const visibleCandidates = candidates;
 
   function toggleSelected(poiId) {
     setSelectedIds((prev) => {
@@ -196,18 +199,10 @@ export default function Trip() {
             <div>
               <div style={styles.h2}>Puntos de interés</div>
               <div style={styles.small}>
-                Mostrando {visibleCandidates.length} de {maxCandidates} candidatos
+                Mostrando {visibleCandidates.length} candidatos
               </div>
             </div>
 
-            <button
-              onClick={saveSelection}
-              disabled={busy || visibleCandidates.length === 0}
-              style={{ ...styles.button, opacity: busy ? 0.6 : 1 }}
-              title="Guardar selección final"
-            >
-              {busy ? "Guardando..." : "Guardar selección"}
-            </button>
           </div>
 
           {error ? <div style={styles.error}>{error}</div> : null}
@@ -228,10 +223,12 @@ export default function Trip() {
                     key={poi.id} 
                     style={{
                       ...styles.item,
-                      ...(activePoiId === poi.id ? styles.itemActive : {}),
+                      ...(activePoiId === poi.id && !checked ? styles.itemActive : {}),
+                      ...(checked ? styles.itemSelected : {}),
                     }}
                     onClick={() => {
                       setActivePoiId(poi.id);
+                      setFocusPoiId(poi.id);
                       setFocusPoi({ lat: poi.lat, lon: poi.lon });
                     }}
                     ref={(el) => {
@@ -290,6 +287,7 @@ export default function Trip() {
                 pois={visibleCandidates}
                 selectedIds={selectedIds}
                 focusPoi={focusPoi}
+                focusPoiId={focusPoiId}
                 onMarkerClick={handleMarkerClick}
               />
             ) : (
@@ -299,6 +297,24 @@ export default function Trip() {
         </section>
 
       </div>
+      <div style={styles.bottomBar}>
+        <div style={styles.bottomLeft}>
+          <span style={styles.bottomLabel}>Seleccionados:</span>{" "}
+          <span style={styles.bottomValue}>{selectedCount}</span>
+        </div>
+
+        <div style={styles.bottomRight}>
+          <button
+            type="button"
+            onClick={() => alert("Siguiente paso: generar ruta optimizada")}
+            disabled={busy || selectedCount === 0}
+            style={{ ...styles.primaryButton, opacity: busy || selectedCount === 0 ? 0.5 : 1 }}
+          >
+            Siguiente paso
+          </button>
+        </div>
+      </div>
+
     </AppShell>
   );
 }
@@ -464,6 +480,40 @@ itemActive: {
   transform: "translateY(-1px)",
 },
 
+itemSelected: {
+  border: "1px solid rgb(214, 42, 42)",
+  background: "rgba(155, 30, 30, 0.44)",
+},
+
+bottomBar: {
+  marginTop: 14,
+  paddingTop: 12,
+  borderTop: "1px solid var(--border)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 12,
+},
+bottomLeft: {
+  color: "var(--muted)",
+  fontSize: 13,
+},
+bottomLabel: {
+  color: "var(--muted)",
+},
+bottomValue: {
+  color: "var(--text)",
+  fontWeight: 800,
+},
+primaryButton: {
+  padding: "10px 12px",
+  borderRadius: 10,
+  border: "1px solid var(--border)",
+  background: "rgba(255,255,255,0.10)",
+  color: "var(--text)",
+  cursor: "pointer",
+  fontWeight: 700,
+},
 
 
 

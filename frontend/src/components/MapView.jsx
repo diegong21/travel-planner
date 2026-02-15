@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import L from "leaflet";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import "../map/fixLeafletIcons";
@@ -21,8 +21,11 @@ export default function MapView({
   pois,
   selectedIds,
   focusPoi,
+  focusPoiId,
   onMarkerClick,
 }) {
+  const markerRefs = useRef({}); // { [poiId]: leafletMarker }
+
   const redIcon = useMemo(
     () =>
       new L.Icon({
@@ -53,6 +56,20 @@ export default function MapView({
     []
   );
 
+  // 👇 cuando cambie focusPoiId, abrimos el popup
+  useEffect(() => {
+    if (!focusPoiId) return;
+    const m = markerRefs.current[focusPoiId];
+    if (m) {
+      // a veces conviene un micro delay para asegurar render
+      setTimeout(() => {
+        try {
+          m.openPopup();
+        } catch {}
+      }, 0);
+    }
+  }, [focusPoiId]);
+
   const [lat, lon] = center;
 
   return (
@@ -62,7 +79,6 @@ export default function MapView({
       style={{ height: "100%", width: "100%" }}
       scrollWheelZoom={true}
     >
-      {/* Tile moderno (limpio) */}
       <TileLayer
         attribution='&copy; OpenStreetMap contributors &copy; CARTO'
         url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
@@ -79,6 +95,9 @@ export default function MapView({
             key={p.id}
             position={[p.lat, p.lon]}
             icon={icon}
+            ref={(ref) => {
+              if (ref) markerRefs.current[p.id] = ref;
+            }}
             eventHandlers={{
               click: () => onMarkerClick?.(p.id),
             }}
