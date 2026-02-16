@@ -28,6 +28,38 @@ function getPoiInterest(poi) {
   );
 }
 
+function RouteView({ schedule }) {
+  return (
+    <div style={{ display: "grid", gap: 10 }}>
+      <div style={{ color: "var(--muted)", fontSize: 13 }}>
+        <strong style={{ color: "var(--text)" }}>Ruta optimizada generada</strong>
+        <div style={{ marginTop: 4 }}>
+          (Temporal) Mostramos el schedule para validar la estructura.
+        </div>
+      </div>
+
+      <pre
+        style={{
+          margin: 0,
+          whiteSpace: "pre-wrap",
+          border: "1px solid var(--border)",
+          padding: 10,
+          borderRadius: 10,
+          background: "rgba(0,0,0,0.18)",
+          color: "var(--text)",
+          fontSize: 12,
+          maxHeight: "55vh",
+          overflow: "auto",
+        }}
+      >
+        {JSON.stringify(schedule, null, 2)}
+      </pre>
+    </div>
+  );
+}
+
+
+
 export default function Trip() {
   const { tripId } = useParams();
 
@@ -95,7 +127,10 @@ export default function Trip() {
   }, [tripId]);
 
   const trip = state?.trip;
+  const hasRoute = Boolean(state?.schedule);
   const candidates = state?.pois_candidates || [];
+  const visibleCandidates = candidates;
+  const poisForMap = hasRoute ? (state?.pois_selected || []) : visibleCandidates;
 
   // límite visual (por si backend devuelve más)
   const maxCandidates = useMemo(() => {
@@ -103,7 +138,7 @@ export default function Trip() {
     return Math.max(10, days * 15);
   }, [trip?.days]);
 
-  const visibleCandidates = candidates;
+  
 
   function toggleSelected(poiId) {
     setSelectedIds((prev) => {
@@ -183,6 +218,35 @@ export default function Trip() {
 }
 
 
+async function generateOptimizedRoute() {
+  try {
+    setBusy(true);
+    setError("");
+
+    // 1) Guardar selección
+    await apiFetch(`/trip/${tripId}/pois`, {
+      method: "PUT",
+      body: JSON.stringify({ selected_ids: Array.from(selectedIds) }),
+    });
+
+    // 2) Clustering por días
+    await apiFetch(`/trip/${tripId}/schedule/cluster`, { method: "POST" });
+
+    // 3) Optimización (orden días + orden intra-día)
+    await apiFetch(`/trip/${tripId}/schedule/optimize`, { method: "POST" });
+
+    // 4) Refrescar state
+    await loadState();
+  } catch (e) {
+    setError(e.message || "Error generando la ruta optimizada");
+  } finally {
+    setBusy(false);
+  }
+}
+
+
+
+
   return (
     <AppShell
       title="Travel Planner"
@@ -207,74 +271,75 @@ export default function Trip() {
 
           {error ? <div style={styles.error}>{error}</div> : null}
 
-          {visibleCandidates.length === 0 ? (
-            <div style={styles.empty}>
-              No se han encontrado POIs. Prueba con otro destino o ajusta intereses.
+          {hasRoute ? (
+  <RouteView schedule={state.schedule} />
+) : (
+  visibleCandidates.length === 0 ? (
+    <div style={styles.empty}>
+      No se han encontrado POIs. Prueba con otro destino o ajusta intereses.
+    </div>
+  ) : (
+    <ul style={styles.list}>
+      {visibleCandidates.map((poi) => {
+        const checked = selectedIds.has(poi.id);
+        const score = getPoiScore(poi);
+        const interest = getPoiInterest(poi);
+
+        return (
+          <li
+            key={poi.id}
+            style={{
+              ...styles.item,
+              ...(activePoiId === poi.id && !checked ? styles.itemActive : {}),
+              ...(checked ? styles.itemSelected : {}),
+            }}
+            onClick={() => {
+              setActivePoiId(poi.id);
+              setFocusPoiId(poi.id);
+              setFocusPoi({ lat: poi.lat, lon: poi.lon });
+            }}
+            ref={(el) => {
+              if (el) poiRefs.current[poi.id] = el;
+            }}
+          >
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleSelected(poi.id);
+              }}
+              style={{
+                ...styles.checkbox,
+                ...(checked ? styles.checkboxOn : {}),
+              }}
+              aria-label={checked ? "Seleccionado" : "No seleccionado"}
+            >
+              {checked && <span style={styles.checkmark}>✓</span>}
+            </button>
+
+            <div style={styles.itemBody}>
+              <div style={styles.itemTop}>
+                <div style={styles.name}>{poi.name || "(sin nombre)"}</div>
+
+                <div style={styles.meta}>
+                  <span style={styles.pill}>
+                    Score:{" "}
+                    <strong>{score !== null ? score.toFixed(3) : "—"}</strong>
+                  </span>
+
+                  <span style={styles.pill}>
+                    Interés: <strong>{interest ? String(interest) : "—"}</strong>
+                  </span>
+                </div>
+              </div>
             </div>
-          ) : (
-            <ul style={styles.list}>
-              {visibleCandidates.map((poi) => {
-                const checked = selectedIds.has(poi.id);
-                const score = getPoiScore(poi);
-                const interest = getPoiInterest(poi);
+          </li>
+        );
+      })}
+    </ul>
+  )
+)}
 
-                return (
-                  <li 
-                    key={poi.id} 
-                    style={{
-                      ...styles.item,
-                      ...(activePoiId === poi.id && !checked ? styles.itemActive : {}),
-                      ...(checked ? styles.itemSelected : {}),
-                    }}
-                    onClick={() => {
-                      setActivePoiId(poi.id);
-                      setFocusPoiId(poi.id);
-                      setFocusPoi({ lat: poi.lat, lon: poi.lon });
-                    }}
-                    ref={(el) => {
-                      if (el) poiRefs.current[poi.id] = el;
-                    }}
-                    >
-                    <button
-                      type="button"
-                      onClick={() => toggleSelected(poi.id)}
-                      style={{
-                        ...styles.checkbox,
-                        ...(checked ? styles.checkboxOn : {}),
-                      }}
-                      
-                      aria-label={checked ? "Seleccionado" : "No seleccionado"}
-                    >
-                      {checked && <span style={styles.checkmark}>✓</span>}
-                    </button>
-
-                    <div style={styles.itemBody}>
-                      <div style={styles.itemTop}>
-                        <div style={styles.name}>
-                          {poi.name || "(sin nombre)"}
-                        </div>
-
-                        <div style={styles.meta}>
-                          <span style={styles.pill}>
-                            Score:{" "}
-                            <strong>
-                              {score !== null ? score.toFixed(3) : "—"}
-                            </strong>
-                          </span>
-
-                          <span style={styles.pill}>
-                            Interés:{" "}
-                            <strong>{interest ? String(interest) : "—"}</strong>
-                          </span>
-                        </div>
-                      </div>
-
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
         </section>
 
         <section style={styles.right}>
@@ -284,7 +349,7 @@ export default function Trip() {
             {trip?.lat && trip?.lon ? (
               <MapView
                 center={[trip.lat, trip.lon]}
-                pois={visibleCandidates}
+                pois={poisForMap}
                 selectedIds={selectedIds}
                 focusPoi={focusPoi}
                 focusPoiId={focusPoiId}
@@ -300,20 +365,35 @@ export default function Trip() {
       <div style={styles.bottomBar}>
         <div style={styles.bottomLeft}>
           <span style={styles.bottomLabel}>Seleccionados:</span>{" "}
-          <span style={styles.bottomValue}>{selectedCount}</span>
+          <span style={styles.bottomValue}>{selectedIds.size}</span>
+          {" · "}
+          <span style={styles.bottomLabel}>Días:</span>{" "}
+          <span style={styles.bottomValue}>{trip?.days}</span>
         </div>
 
-        <div style={styles.bottomRight}>
+        {hasRoute ? (
           <button
             type="button"
-            onClick={() => alert("Siguiente paso: generar ruta optimizada")}
-            disabled={busy || selectedCount === 0}
-            style={{ ...styles.primaryButton, opacity: busy || selectedCount === 0 ? 0.5 : 1 }}
+            style={styles.primaryButton}
+            onClick={() => alert("Dashboard (siguiente paso)")}
           >
-            Siguiente paso
+            Ver dashboard
           </button>
-        </div>
+        ) : (
+          <button
+            type="button"
+            disabled={busy || selectedIds.size === 0}
+            onClick={generateOptimizedRoute}
+            style={{
+              ...styles.primaryButton,
+              opacity: busy || selectedIds.size === 0 ? 0.5 : 1,
+            }}
+          >
+            {busy ? "Generando..." : "Siguiente paso"}
+          </button>
+        )}
       </div>
+
 
     </AppShell>
   );

@@ -17,7 +17,7 @@ export default function AppShell({ title, subtitle, children, fullHeight = false
 
 const styles = {
   page: {
-    height: "100vh",
+    minHeight: "100vh",
     width: "100vw",
     display: "flex",
     flexDirection: "column",
