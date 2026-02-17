@@ -304,6 +304,10 @@ async function generateOptimizedRoute() {
   }
 }
 
+const daysSchedule = state?.schedule?.by_day || {};
+const dayKeys = Object.keys(daysSchedule).sort((a, b) => Number(a) - Number(b));
+
+
 
 
 
@@ -411,11 +415,13 @@ async function generateOptimizedRoute() {
             {trip?.lat && trip?.lon ? (
               <MapView
                 center={[trip.lat, trip.lon]}
-                pois={poisForMap}
+                pois={hasRoute ? dayKeys.flatMap((k) => (daysSchedule[k] || [])) : visibleCandidates}
                 selectedIds={selectedIds}
                 focusPoi={focusPoi}
                 focusPoiId={focusPoiId}
                 onMarkerClick={handleMarkerClick}
+                daysSchedule={hasRoute ? daysSchedule : null}
+                dayKeys={hasRoute ? dayKeys : []}
               />
             ) : (
               <div style={styles.mapPlaceholder}>No hay coordenadas del destino.</div>

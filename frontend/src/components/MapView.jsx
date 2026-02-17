@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import L from "leaflet";
-import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup, useMap, Polyline, Tooltip } from "react-leaflet";
 import "../map/fixLeafletIcons";
 
 function MapController({ focusPoi }) {
@@ -23,6 +23,8 @@ export default function MapView({
   focusPoi,
   focusPoiId,
   onMarkerClick,
+  daysSchedule,
+  dayKeys
 }) {
   const markerRefs = useRef({}); // { [poiId]: leafletMarker }
 
@@ -72,6 +74,27 @@ export default function MapView({
 
   const [lat, lon] = center;
 
+  const dayColors = ["#ef4444", "#3b82f6", "#22c55e", "#f59e0b", "#a855f7", "#14b8a6"];
+
+const poiDayById = useMemo(() => {
+  const out = {};
+  if (!daysSchedule || !dayKeys) return out;
+  dayKeys.forEach((day) => {
+    (daysSchedule[day] || []).forEach((p) => {
+      out[p.id] = day;
+    });
+  });
+  return out;
+}, [daysSchedule, dayKeys]);
+
+function colorForPoi(poiId) {
+  if (!daysSchedule) return "#3b82f6";
+  const day = poiDayById[poiId];
+  const idx = dayKeys.indexOf(day);
+  return dayColors[(idx + 1000) % dayColors.length];
+}
+
+
   return (
     <MapContainer
       center={[lat, lon]}
@@ -85,6 +108,26 @@ export default function MapView({
       />
 
       <MapController focusPoi={focusPoi} />
+
+      {daysSchedule && dayKeys?.map((day, idx) => {
+        const stops = daysSchedule[day] || [];
+        const positions = stops
+          .filter((p) => typeof p.lat === "number" && typeof p.lon === "number")
+          .map((p) => [p.lat, p.lon]);
+
+        if (positions.length < 2) return null;
+
+        const color = dayColors[idx % dayColors.length];
+
+        return (
+          <Polyline
+            key={`poly-${day}`}
+            positions={positions}
+            pathOptions={{ color, weight: 4, opacity: 0.85 }}
+          />
+        );
+      })}
+
 
       {pois.map((p) => {
         const isSelected = selectedIds.has(p.id);
