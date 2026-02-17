@@ -58,6 +58,30 @@ export default function MapView({
     []
   );
 
+  function makeIcon(colorName) {
+  return new L.Icon({
+    iconUrl: `https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-${colorName}.png`,
+    shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowSize: [41, 41],
+  });
+}
+
+const dayIconByKey = useMemo(() => {
+  const out = {};
+  const colorNames = ["red", "blue", "green", "orange", "violet", "grey"];
+  if (!dayKeys) return out;
+
+  dayKeys.forEach((day, idx) => {
+    out[day] = makeIcon(colorNames[idx % colorNames.length]);
+  });
+
+  return out;
+}, [dayKeys]);
+
+
   // 👇 cuando cambie focusPoiId, abrimos el popup
   useEffect(() => {
     if (!focusPoiId) return;
@@ -72,11 +96,25 @@ export default function MapView({
     }
   }, [focusPoiId]);
 
-  const [lat, lon] = center;
+const [lat, lon] = center;
 
-  const dayColors = ["#ef4444", "#3b82f6", "#22c55e", "#f59e0b", "#a855f7", "#14b8a6"];
+const dayColors = ["#ef4444", "#3b82f6", "#22c55e", "#f59e0b", "#a855f7", "#14b8a6"];
+
+const dayColorByKey = useMemo(() => {
+  const out = {};
+  if (!dayKeys) return out;
+
+  dayKeys.forEach((day, idx) => {
+    out[day] = dayColors[idx % dayColors.length];
+  });
+
+  return out;
+}, [dayKeys]);
+
 
 const poiDayById = useMemo(() => {
+
+
   const out = {};
   if (!daysSchedule || !dayKeys) return out;
   dayKeys.forEach((day) => {
@@ -117,7 +155,7 @@ function colorForPoi(poiId) {
 
         if (positions.length < 2) return null;
 
-        const color = dayColors[idx % dayColors.length];
+        const color = dayColorByKey[day];
 
         return (
           <Polyline
@@ -131,7 +169,15 @@ function colorForPoi(poiId) {
 
       {pois.map((p) => {
         const isSelected = selectedIds.has(p.id);
-        const icon = isSelected ? redIcon : blueIcon;
+        const day = daysSchedule ? poiDayById[p.id] : null;
+
+        let icon;
+        if (daysSchedule && day) {
+          icon = dayIconByKey[day];          // ✅ icono por día (ruta)
+        } else {
+          const isSelected = selectedIds?.has?.(p.id);
+          icon = isSelected ? redIcon : blueIcon; // fallback (modo candidatos)
+        }
 
         return (
           <Marker
@@ -145,6 +191,9 @@ function colorForPoi(poiId) {
               click: () => onMarkerClick?.(p.id),
             }}
           >
+            <Tooltip direction="top" offset={[0, -8]} opacity={0.9}>
+              {p.name || "POI"}
+            </Tooltip>
             <Popup>
               <div style={{ fontSize: 13 }}>
                 <strong>{p.name || "POI"}</strong>
