@@ -28,35 +28,95 @@ function getPoiInterest(poi) {
   );
 }
 
-function RouteView({ schedule }) {
-  return (
-    <div style={{ display: "grid", gap: 10 }}>
-      <div style={{ color: "var(--muted)", fontSize: 13 }}>
-        <strong style={{ color: "var(--text)" }}>Ruta optimizada generada</strong>
-        <div style={{ marginTop: 4 }}>
-          (Temporal) Mostramos el schedule para validar la estructura.
-        </div>
-      </div>
+function RouteView({ schedule, onFocusPoi }) {
+  const byDay = schedule?.by_day || {};
+  const dayKeys = Object.keys(byDay).sort((a, b) => Number(a) - Number(b));
 
-      <pre
-        style={{
-          margin: 0,
-          whiteSpace: "pre-wrap",
-          border: "1px solid var(--border)",
-          padding: 10,
-          borderRadius: 10,
-          background: "rgba(0,0,0,0.18)",
-          color: "var(--text)",
-          fontSize: 12,
-          maxHeight: "55vh",
-          overflow: "auto",
-        }}
-      >
-        {JSON.stringify(schedule, null, 2)}
-      </pre>
+  return (
+    <div style={routeStyles.full}>
+      {dayKeys.map((day) => {
+        const stops = byDay[day] || [];
+        return (
+          <div key={day} style={routeStyles.dayCard}>
+            <div style={routeStyles.dayHeader}>
+              <div style={routeStyles.dayTitle}>Día {day}</div>
+              <div style={routeStyles.dayMeta}>{stops.length} paradas</div>
+            </div>
+
+            <ul style={routeStyles.stopList}>
+              {stops.map((p, idx) => (
+                <li
+                  key={p.id}
+                  style={routeStyles.stopItem}
+                  onClick={() => onFocusPoi?.(p)}
+                  title="Centrar y resaltar en el mapa"
+                >
+                  <span style={routeStyles.badge}>{idx + 1}</span>
+                  <span style={routeStyles.stopName}>{p.name || "(sin nombre)"}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
     </div>
   );
 }
+
+const routeStyles = {
+  full: {
+    maxHeight: "55vh",
+    overflow: "auto",
+    display: "grid",
+    gap: 10
+  },
+  dayCard: {
+    border: "1px solid var(--border)",
+    borderRadius: 12,
+    background: "rgba(0,0,0,0.18)",
+    padding: 12,
+    whiteSpace: "pre-wrap",
+  },
+  dayHeader: {
+    display: "flex",
+    alignItems: "baseline",
+    justifyContent: "space-between",
+    marginBottom: 10,
+  },
+  dayTitle: { fontSize: 13, fontWeight: 800, color: "var(--text)" },
+  dayMeta: { fontSize: 12, color: "var(--muted)" },
+
+  stopList: {
+    listStyle: "none",
+    padding: 0,
+    margin: 0,
+    display: "grid",
+    gap: 8,
+  },
+  stopItem: {
+    display: "flex",
+    alignItems: "center",
+    gap: 10,
+    cursor: "pointer",
+    padding: "8px 10px",
+    borderRadius: 10,
+    border: "1px solid var(--border)",
+    background: "rgba(255,255,255,0.02)",
+  },
+  badge: {
+    width: 22,
+    height: 22,
+    borderRadius: 7,
+    border: "1px solid var(--border)",
+    display: "grid",
+    placeItems: "center",
+    fontSize: 12,
+    color: "var(--muted)",
+    flex: "0 0 auto",
+  },
+  stopName: { color: "var(--text)", fontSize: 13, fontWeight: 700 },
+};
+
 
 
 
@@ -261,9 +321,11 @@ async function generateOptimizedRoute() {
         <section style={styles.left}>
           <div style={styles.headerRow}>
             <div>
-              <div style={styles.h2}>Puntos de interés</div>
+              <div style={styles.h2}>
+                {hasRoute ? "Puntos de interés finales" : `Puntos de interés`}
+              </div>
               <div style={styles.small}>
-                Mostrando {visibleCandidates.length} candidatos
+                {hasRoute ? "Ruta generada y optimizada" : `Mostrando ${visibleCandidates.length} candidatos`}
               </div>
             </div>
 
@@ -404,6 +466,8 @@ const styles = {
     display: "grid",
     gridTemplateColumns: "1.35fr 1fr",
     gap: 14,
+    height: "100%",
+    minHeight: 0
   },
   left: {
     border: "1px solid var(--border)",
