@@ -28,7 +28,7 @@ function getPoiInterest(poi) {
   );
 }
 
-function RouteView({ schedule, onFocusPoi }) {
+function RouteView({ schedule, onFocusPoi, registerRow }) {
   const byDay = schedule?.by_day || {};
   const dayKeys = Object.keys(byDay).sort((a, b) => Number(a) - Number(b));
 
@@ -48,7 +48,8 @@ function RouteView({ schedule, onFocusPoi }) {
                 <li
                   key={p.id}
                   style={routeStyles.stopItem}
-                  onClick={() => onFocusPoi?.(p)}
+                  ref={(el) => registerRow?.(p.id, el)}
+                  onClick={() => onFocusPoi?.(p, day, idx + 1)}
                   title="Centrar y resaltar en el mapa"
                 >
                   <span style={routeStyles.badge}>{idx + 1}</span>
@@ -338,7 +339,17 @@ const dayKeys = Object.keys(daysSchedule).sort((a, b) => Number(a) - Number(b));
           {error ? <div style={styles.error}>{error}</div> : null}
 
           {hasRoute ? (
-  <RouteView schedule={state.schedule} />
+  <RouteView 
+    schedule={state.schedule}
+    registerRow={(id, el) => {
+      if (el) poiRefs.current[id] = el;   // ✅ necesario para scroll desde marker
+    }}
+    onFocusPoi={(p) => {
+      setActivePoiId(p.id);
+      setFocusPoi({ lat: p.lat, lon: p.lon });  // ✅ centra el mapa
+      setFocusPoiId(p.id);                      // ✅ abre popup
+    }}
+  />
 ) : (
   visibleCandidates.length === 0 ? (
     <div style={styles.empty}>

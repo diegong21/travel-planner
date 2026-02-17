@@ -111,6 +111,20 @@ const dayColorByKey = useMemo(() => {
   return out;
 }, [dayKeys]);
 
+const poiMetaById = useMemo(() => {
+  const out = {};
+  if (!daysSchedule || !dayKeys) return out;
+
+  dayKeys.forEach((day) => {
+    (daysSchedule[day] || []).forEach((p, idx) => {
+      out[p.id] = { day, order: idx + 1 };
+    });
+  });
+
+  return out;
+}, [daysSchedule, dayKeys]);
+
+
 
 const poiDayById = useMemo(() => {
 
@@ -125,12 +139,6 @@ const poiDayById = useMemo(() => {
   return out;
 }, [daysSchedule, dayKeys]);
 
-function colorForPoi(poiId) {
-  if (!daysSchedule) return "#3b82f6";
-  const day = poiDayById[poiId];
-  const idx = dayKeys.indexOf(day);
-  return dayColors[(idx + 1000) % dayColors.length];
-}
 
 
   return (
@@ -197,7 +205,11 @@ function colorForPoi(poiId) {
             <Popup>
               <div style={{ fontSize: 13 }}>
                 <strong>{p.name || "POI"}</strong>
-                <div>{isSelected ? "✅ Seleccionado" : "Candidato"}</div>
+                {poiMetaById[p.id] ? (
+                  <div>
+                    Día {poiMetaById[p.id].day} · Parada {poiMetaById[p.id].order}
+                  </div>
+                ) : null}
               </div>
             </Popup>
           </Marker>
