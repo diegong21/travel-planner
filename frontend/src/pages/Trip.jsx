@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useRef } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import AppShell from "../components/AppShell";
 import { apiFetch } from "../api/client";
 import MapView from "../components/MapView";
@@ -123,7 +123,7 @@ const routeStyles = {
 
 export default function Trip() {
   const { tripId } = useParams();
-
+  const navigate = useNavigate();
   const [state, setState] = useState(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -256,7 +256,7 @@ export default function Trip() {
   if (loading) {
     return (
       <AppShell title="Travel Planner" subtitle="Cargando viaje...">
-        <p style={{ color: "var(--muted)" }}>Cargando estado del viaje...</p>
+        <p style={{ color: "var(--muted)" }}>Cargando puntos de interés...</p>
       </AppShell>
     );
   }
@@ -307,8 +307,6 @@ async function generateOptimizedRoute() {
 
 const daysSchedule = state?.schedule?.by_day || {};
 const dayKeys = Object.keys(daysSchedule).sort((a, b) => Number(a) - Number(b));
-
-
 
 
 
@@ -454,7 +452,7 @@ const dayKeys = Object.keys(daysSchedule).sort((a, b) => Number(a) - Number(b));
           <button
             type="button"
             style={styles.primaryButton}
-            onClick={() => alert("Dashboard (siguiente paso)")}
+            onClick={() => navigate(`/trip/${tripId}/dashboard`)}
           >
             Ver dashboard
           </button>
