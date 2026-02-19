@@ -2,6 +2,17 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import AppShell from "../components/AppShell";
 import { apiFetch } from "../api/client";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+} from "recharts";
 
 function haversineMeters(a, b) {
   const R = 6371000; // meters
@@ -24,13 +35,10 @@ function computeDashboard(state) {
   const trip = state?.trip || null;
   const schedule = state?.schedule || null;
   const byDay = schedule?.by_day || {};
-
   const dayKeys = Object.keys(byDay).sort((a, b) => Number(a) - Number(b));
 
-  // POIs totales (en ruta optimizada, los POIs vienen por día)
   const poisTotal = dayKeys.reduce((acc, k) => acc + (byDay[k]?.length || 0), 0);
 
-  // POIs por día
   const poisPerDay = dayKeys.map((k) => byDay[k]?.length || 0);
   const minPois = poisPerDay.length ? Math.min(...poisPerDay) : 0;
   const maxPois = poisPerDay.length ? Math.max(...poisPerDay) : 0;
@@ -38,10 +46,9 @@ function computeDashboard(state) {
     ? poisPerDay.reduce((a, b) => a + b, 0) / poisPerDay.length
     : 0;
 
-  // Distancia total estimada sumando segmentos consecutivos por día
   let totalMeters = 0;
   const metersByDay = {};
-  const segmentsByDay = {}; // para el inspector: distancias entre paradas
+  const segmentsByDay = {};
 
   for (const day of dayKeys) {
     const stops = byDay[day] || [];
@@ -51,6 +58,7 @@ function computeDashboard(state) {
     for (let i = 0; i < stops.length - 1; i++) {
       const a = stops[i];
       const b = stops[i + 1];
+
       if (
         typeof a?.lat === "number" &&
         typeof a?.lon === "number" &&
@@ -91,62 +99,6 @@ function fmtKm(meters) {
   return km >= 10 ? `${km.toFixed(1)} km` : `${km.toFixed(2)} km`;
 }
 
-function Bar({ values, labels }) {
-  const max = Math.max(1, ...values);
-  return (
-    <div style={chartStyles.barWrap}>
-      {values.map((v, i) => (
-        <div key={labels[i]} style={chartStyles.barCol}>
-          <div
-            style={{
-              ...chartStyles.bar,
-              height: `${Math.round((v / max) * 100)}%`,
-            }}
-            title={`${labels[i]}: ${v}`}
-          />
-          <div style={chartStyles.barLabel}>{labels[i]}</div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Line({ values, labels }) {
-  // SVG line chart minimal
-  const w = 560;
-  const h = 160;
-  const pad = 18;
-
-  const max = Math.max(1, ...values);
-  const min = Math.min(0, ...values);
-
-  const x = (i) =>
-    pad + (i * (w - pad * 2)) / Math.max(1, values.length - 1);
-  const y = (v) => {
-    const t = (v - min) / (max - min || 1);
-    return h - pad - t * (h - pad * 2);
-  };
-
-  const d = values
-    .map((v, i) => `${i === 0 ? "M" : "L"} ${x(i)} ${y(v)}`)
-    .join(" ");
-
-  return (
-    <div style={chartStyles.lineWrap}>
-      <svg width="100%" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none">
-        <path d={d} fill="none" stroke="currentColor" strokeWidth="2" />
-      </svg>
-      <div style={chartStyles.xLabels}>
-        {labels.map((l) => (
-          <div key={l} style={chartStyles.xLabel}>
-            {l}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function Dashboard() {
   const { tripId } = useParams();
   const navigate = useNavigate();
@@ -154,18 +106,34 @@ export default function Dashboard() {
   const [state, setState] = useState(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState("");
+  const [selectedDay, setSelectedDay] = useState(null);
 
   const dash = useMemo(() => computeDashboard(state), [state]);
-  const [selectedDay, setSelectedDay] = useState(null);
+
+  const poisByDayData = useMemo(() => {
+    return dash.dayKeys.map((k) => ({
+      day: `D${k}`,
+      pois: dash.byDay[k]?.length || 0,
+    }));
+  }, [dash.dayKeys, dash.byDay]);
+
+  const distanceByDayData = useMemo(() => {
+    return dash.dayKeys.map((k) => ({
+      day: `D${k}`,
+      km: (dash.metersByDay[k] || 0) / 1000,
+    }));
+  }, [dash.dayKeys, dash.metersByDay]);
 
   useEffect(() => {
     let mounted = true;
+
     async function run() {
       try {
         setLoading(true);
         setErr("");
         const data = await apiFetch(`/trip/${tripId}/state`);
         if (!mounted) return;
+
         setState(data);
 
         const keys = Object.keys(data?.schedule?.by_day || {}).sort(
@@ -180,6 +148,7 @@ export default function Dashboard() {
         setLoading(false);
       }
     }
+
     run();
     return () => {
       mounted = false;
@@ -199,152 +168,164 @@ export default function Dashboard() {
       fullHeight
     >
       <div style={styles.screen}>
-        <div style={styles.topRow}>
-          <button
-            type="button"
-            style={styles.secondaryButton}
-            onClick={() => navigate(`/trip/${tripId}`)}
-          >
-            Volver a ruta
-          </button>
-        </div>
-
-        {loading ? (
-          <div style={styles.notice}>Cargando dashboard…</div>
-        ) : err ? (
-          <div style={styles.error}>{err}</div>
-        ) : !dash.schedule ? (
-          <div style={styles.notice}>
-            Aún no hay una ruta optimizada. Vuelve a la ruta y genera el itinerario.
+        <div style={styles.container}>
+          <div style={styles.topRow}>
+            <button
+              type="button"
+              style={styles.secondaryButton}
+              onClick={() => navigate(`/trip/${tripId}`)}
+            >
+              Volver a ruta
+            </button>
           </div>
-        ) : (
-          <div style={styles.grid}>
-            {/* KPIs */}
-            <div style={styles.kpis}>
-              <div style={styles.kpiCard}>
-                <div style={styles.kpiLabel}>POIs totales</div>
-                <div style={styles.kpiValue}>{dash.poisTotal}</div>
-              </div>
-              <div style={styles.kpiCard}>
-                <div style={styles.kpiLabel}>POIs/día (min)</div>
-                <div style={styles.kpiValue}>{dash.minPois}</div>
-              </div>
-              <div style={styles.kpiCard}>
-                <div style={styles.kpiLabel}>POIs/día (max)</div>
-                <div style={styles.kpiValue}>{dash.maxPois}</div>
-              </div>
-              <div style={styles.kpiCard}>
-                <div style={styles.kpiLabel}>POIs/día (avg)</div>
-                <div style={styles.kpiValue}>{dash.avgPois.toFixed(1)}</div>
-              </div>
-              <div style={styles.kpiCard}>
-                <div style={styles.kpiLabel}>Distancia total estimada</div>
-                <div style={styles.kpiValue}>{fmtKm(dash.totalMeters)}</div>
-                <div style={styles.kpiHint}>Suma de distancias Haversine entre paradas consecutivas.</div>
-              </div>
+
+          {loading ? (
+            <div style={styles.notice}>Cargando dashboard…</div>
+          ) : err ? (
+            <div style={styles.error}>{err}</div>
+          ) : !dash.schedule ? (
+            <div style={styles.notice}>
+              Aún no hay una ruta optimizada. Vuelve a la ruta y genera el itinerario.
             </div>
-
-            {/* Charts + Inspector */}
-            <div style={styles.main}>
-              <div style={styles.leftCol}>
-                <div style={styles.card}>
-                  <div style={styles.cardTitle}>POIs por día</div>
-                  <Bar
-                    values={dash.poisPerDay}
-                    labels={dash.dayKeys.map((k) => `D${k}`)}
-                  />
+          ) : (
+            <div style={styles.grid}>
+              {/* KPIs */}
+              <div style={styles.kpis}>
+                <div style={styles.kpiCard}>
+                  <div style={styles.kpiLabel}>POIs totales</div>
+                  <div style={styles.kpiValue}>{dash.poisTotal}</div>
                 </div>
-
-                <div style={styles.card}>
-                  <div style={styles.cardTitle}>Distancia estimada por día</div>
-                  <Line
-                    values={dash.dayKeys.map((k) => dash.metersByDay[k] / 1000)}
-                    labels={dash.dayKeys.map((k) => `D${k}`)}
-                  />
-                  <div style={styles.smallNote}>
-                    Valores en km. (Estimación geométrica; no routing real.)
-                  </div>
+                <div style={styles.kpiCard}>
+                  <div style={styles.kpiLabel}>POIs/día (min)</div>
+                  <div style={styles.kpiValue}>{dash.minPois}</div>
+                </div>
+                <div style={styles.kpiCard}>
+                  <div style={styles.kpiLabel}>POIs/día (max)</div>
+                  <div style={styles.kpiValue}>{dash.maxPois}</div>
+                </div>
+                <div style={styles.kpiCard}>
+                  <div style={styles.kpiLabel}>POIs/día (avg)</div>
+                  <div style={styles.kpiValue}>{dash.avgPois.toFixed(1)}</div>
+                </div>
+                <div style={styles.kpiCard}>
+                  <div style={styles.kpiLabel}>Distancia total estimada</div>
+                  <div style={styles.kpiValue}>{fmtKm(dash.totalMeters)}</div>
                 </div>
               </div>
 
-              <div style={styles.rightCol}>
-                <div style={styles.card}>
-                  <div style={styles.cardTitle}>Detalle por día</div>
+              {/* Charts + Inspector */}
+              <div style={styles.main}>
+                <div style={styles.leftCol}>
+                  <div style={styles.card}>
+                    <div style={styles.cardTitle}>POIs por día</div>
 
-                  <div style={styles.tabs}>
-                    {dash.dayKeys.map((k) => (
-                      <button
-                        key={k}
-                        type="button"
-                        onClick={() => setSelectedDay(k)}
-                        style={{
-                          ...styles.tab,
-                          ...(selectedDay === k ? styles.tabActive : {}),
-                        }}
-                      >
-                        Día {k}
-                      </button>
-                    ))}
-                  </div>
-
-                  {!selectedDay ? (
-                    <div style={styles.notice}>Selecciona un día.</div>
-                  ) : (
-                    <div style={styles.inspector}>
-                      <div style={styles.inspectorMeta}>
-                        <div>
-                          <span style={styles.muted}>Paradas:</span>{" "}
-                          <strong>{(dash.byDay[selectedDay] || []).length}</strong>
-                        </div>
-                        <div>
-                          <span style={styles.muted}>Distancia:</span>{" "}
-                          <strong>{fmtKm(dash.metersByDay[selectedDay] || 0)}</strong>
-                        </div>
-                      </div>
-
-                      <div style={styles.list}>
-                        {(dash.byDay[selectedDay] || []).map((p, idx) => {
-                          const seg =
-                            idx < (dash.segmentsByDay[selectedDay] || []).length
-                              ? dash.segmentsByDay[selectedDay][idx]
-                              : null;
-                          return (
-                            <div key={p.id} style={styles.row}>
-                              <div style={styles.badge}>{idx + 1}</div>
-                              <div style={styles.rowBody}>
-                                <div style={styles.rowTitle}>
-                                  {p.name || "(sin nombre)"}
-                                </div>
-                                {seg !== null ? (
-                                  <div style={styles.rowSub}>
-                                    → siguiente: {fmtKm(seg)}
-                                  </div>
-                                ) : (
-                                  <div style={styles.rowSub}>última parada</div>
-                                )}
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
+                    <div style={{ width: "100%", height: 220 }}>
+                      <ResponsiveContainer>
+                        <BarChart data={poisByDayData} margin={{ top: 8, right: 10, left: 0, bottom: 8 }}>
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="day" />
+                          <YAxis allowDecimals={false} />
+                          <Tooltip />
+                          <Bar dataKey="pois" />
+                        </BarChart>
+                      </ResponsiveContainer>
                     </div>
-                  )}
+                  </div>
+
+                  <div style={styles.card}>
+                    <div style={styles.cardTitle}>Distancia estimada por día</div>
+
+                    <div style={{ width: "100%", height: 220 }}>
+                      <ResponsiveContainer>
+                        <LineChart
+                          data={distanceByDayData}
+                          margin={{ top: 8, right: 10, left: 0, bottom: 8 }}
+                        >
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="day" />
+                          <YAxis
+                            tickFormatter={(v) => `${v}`}
+                            width={42}
+                          />
+                          <Tooltip
+                            formatter={(value) => [`${Number(value).toFixed(2)} km`, "Distancia"]}
+                          />
+                          <Line type="monotone" dataKey="km" dot />
+                        </LineChart>
+                      </ResponsiveContainer>
+                    </div>
+
+                    <div style={styles.smallNote}>
+                      Valores en km. (Estimación geométrica; no routing real.)
+                    </div>
+                  </div>
+                </div>
+
+                <div style={styles.rightCol}>
+                  <div style={styles.card}>
+                    <div style={styles.cardTitle}>Detalle por día</div>
+
+                    <div style={styles.tabs}>
+                      {dash.dayKeys.map((k) => (
+                        <button
+                          key={k}
+                          type="button"
+                          onClick={() => setSelectedDay(k)}
+                          style={{
+                            ...styles.tab,
+                            ...(selectedDay === k ? styles.tabActive : {}),
+                          }}
+                        >
+                          Día {k}
+                        </button>
+                      ))}
+                    </div>
+
+                    {!selectedDay ? (
+                      <div style={styles.notice}>Selecciona un día.</div>
+                    ) : (
+                      <div style={styles.inspector}>
+                        <div style={styles.inspectorMeta}>
+                          <div>
+                            <span style={styles.muted}>Paradas:</span>{" "}
+                            <strong>{(dash.byDay[selectedDay] || []).length}</strong>
+                          </div>
+                          <div>
+                            <span style={styles.muted}>Distancia:</span>{" "}
+                            <strong>{fmtKm(dash.metersByDay[selectedDay] || 0)}</strong>
+                          </div>
+                        </div>
+
+                        <div style={styles.list}>
+                          {(dash.byDay[selectedDay] || []).map((p, idx) => {
+                            const seg =
+                              idx < (dash.segmentsByDay[selectedDay] || []).length
+                                ? dash.segmentsByDay[selectedDay][idx]
+                                : null;
+
+                            return (
+                              <div key={p.id} style={styles.row}>
+                                <div style={styles.badge}>{idx + 1}</div>
+                                <div style={styles.rowBody}>
+                                  <div style={styles.rowTitle}>{p.name || "(sin nombre)"}</div>
+                                  {seg !== null ? (
+                                    <div style={styles.rowSub}>→ siguiente: {fmtKm(seg)}</div>
+                                  ) : (
+                                    <div style={styles.rowSub}>última parada</div>
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
-
-            {/* Nota técnica (opcional, ayuda al TFM) */}
-            <div style={styles.cardWide}>
-              <div style={styles.cardTitle}>Notas técnicas</div>
-              <div style={styles.noteText}>
-                Las métricas de distancia se calculan mediante la fórmula de Haversine
-                entre coordenadas consecutivas en el orden optimizado por día. Esta
-                aproximación permite comparar y visualizar rutas sin depender de servicios
-                externos de “routing” (OSRM/Google).
-              </div>
-            </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </AppShell>
   );
@@ -357,6 +338,14 @@ const styles = {
     flex: 1,
     minHeight: 0,
   },
+  container: {
+    flex: 1,
+    minHeight: 0,
+    padding: "0 32px 24px 32px",
+    display: "flex",
+    maxHeight: "110vh",
+    flexDirection: "column",
+  },
   topRow: {
     display: "flex",
     justifyContent: "flex-end",
@@ -365,6 +354,7 @@ const styles = {
   grid: {
     display: "grid",
     gap: 14,
+    flex: 1,
     minHeight: 0,
     gridTemplateRows: "auto 1fr auto",
   },
@@ -379,7 +369,8 @@ const styles = {
     borderRadius: 12,
     background: "rgba(0,0,0,0.18)",
     padding: 12,
-    minHeight: 78,
+    minHeight: 60,
+    maxHeight: "12vh"
   },
   kpiLabel: { fontSize: 12, color: "var(--muted)" },
   kpiValue: { marginTop: 6, fontSize: 22, fontWeight: 800, color: "var(--text)" },
@@ -389,6 +380,7 @@ const styles = {
     display: "grid",
     gap: 14,
     gridTemplateColumns: "1.35fr 1fr",
+    felx: 1,
     minHeight: 0,
   },
   leftCol: { display: "grid", gap: 14, minHeight: 0 },
@@ -407,7 +399,12 @@ const styles = {
     background: "rgba(0,0,0,0.18)",
     padding: 12,
   },
-  cardTitle: { fontSize: 13, fontWeight: 800, color: "var(--text)", marginBottom: 10 },
+  cardTitle: {
+    fontSize: 13,
+    fontWeight: 800,
+    color: "var(--text)",
+    marginBottom: 10,
+  },
 
   tabs: { display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 },
   tab: {
@@ -420,9 +417,7 @@ const styles = {
     fontSize: 12,
     fontWeight: 700,
   },
-  tabActive: {
-    background: "rgba(255,255,255,0.10)",
-  },
+  tabActive: { background: "rgba(255,255,255,0.10)" },
 
   inspector: { display: "grid", gap: 10, minHeight: 0 },
   inspectorMeta: {
@@ -435,9 +430,10 @@ const styles = {
   list: {
     display: "grid",
     gap: 8,
+    flex: 1,
     overflow: "auto",
     minHeight: 0,
-    maxHeight: "52vh",
+    maxHeight: "60vh",
     paddingRight: 2,
   },
   row: {
@@ -494,37 +490,4 @@ const styles = {
   },
   smallNote: { marginTop: 8, fontSize: 12, color: "var(--muted)" },
   muted: { color: "var(--muted)" },
-};
-
-const chartStyles = {
-  barWrap: {
-    height: 170,
-    display: "flex",
-    alignItems: "flex-end",
-    gap: 10,
-    padding: "8px 2px 0",
-  },
-  barCol: { flex: 1, display: "grid", gap: 6, justifyItems: "center" },
-  bar: {
-    width: "100%",
-    borderRadius: 10,
-    background: "rgba(255,255,255,0.18)",
-    border: "1px solid var(--border)",
-  },
-  barLabel: { fontSize: 12, color: "var(--muted)" },
-
-  lineWrap: {
-    height: 170,
-    borderRadius: 12,
-    border: "1px solid var(--border)",
-    background: "rgba(255,255,255,0.02)",
-    overflow: "hidden",
-  },
-  xLabels: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(0, 1fr))",
-    gap: 0,
-    padding: "6px 10px 10px",
-  },
-  xLabel: { fontSize: 12, color: "var(--muted)", textAlign: "center" },
 };
