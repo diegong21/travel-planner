@@ -226,7 +226,7 @@ export default function Dashboard() {
                           <XAxis dataKey="day" />
                           <YAxis allowDecimals={false} />
                           <Tooltip />
-                          <Bar dataKey="pois" />
+                          <Bar dataKey="pois" fill="#a0bce9" radius={[6, 6, 0, 0]}/>
                         </BarChart>
                       </ResponsiveContainer>
                     </div>
@@ -250,7 +250,13 @@ export default function Dashboard() {
                           <Tooltip
                             formatter={(value) => [`${Number(value).toFixed(2)} km`, "Distancia"]}
                           />
-                          <Line type="monotone" dataKey="km" dot />
+                          <Line
+                            type="monotone"
+                            dataKey="km"
+                            stroke="#a0bce9"
+                            strokeWidth={2}
+                            dot={{ r: 4 }}
+                          />
                         </LineChart>
                       </ResponsiveContainer>
                     </div>
@@ -336,7 +342,9 @@ const styles = {
     display: "flex",
     flexDirection: "column",
     flex: 1,
-    minHeight: 0,
+    minHeight: "100%",
+    height: "100%",
+    overflow: "hidden"
   },
   container: {
     flex: 1,
@@ -345,18 +353,24 @@ const styles = {
     display: "flex",
     maxHeight: "110vh",
     flexDirection: "column",
+    height: "110vh",
+    //margin: "0 auto",
+    overflow: "hidden"
   },
   topRow: {
     display: "flex",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
     marginBottom: 12,
+    marginTop: 10
   },
   grid: {
     display: "grid",
     gap: 14,
     flex: 1,
     minHeight: 0,
-    gridTemplateRows: "auto 1fr auto",
+    gridTemplateRows: "auto 1fr",
+    height: "100vh",
+    overflow: "hidden"
   },
 
   kpis: {
@@ -393,12 +407,6 @@ const styles = {
     padding: 12,
     minHeight: 0,
   },
-  cardWide: {
-    border: "1px solid var(--border)",
-    borderRadius: 12,
-    background: "rgba(0,0,0,0.18)",
-    padding: 12,
-  },
   cardTitle: {
     fontSize: 13,
     fontWeight: 800,
@@ -419,7 +427,13 @@ const styles = {
   },
   tabActive: { background: "rgba(255,255,255,0.10)" },
 
-  inspector: { display: "grid", gap: 10, minHeight: 0 },
+  inspector: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 10,
+    minHeight: 0,
+    flex: 1,        
+  },
   inspectorMeta: {
     display: "flex",
     justifyContent: "space-between",

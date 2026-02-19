@@ -21,6 +21,7 @@ const styles = {
     width: "100vw",
     display: "flex",
     flexDirection: "column",
+    overflow: "hidden"
   },
   header: {
     padding: "18px 20px",
@@ -43,6 +44,8 @@ const styles = {
     alignItems: "center",
     justifyContent: "center",
     padding: 20,
+    overflow: "hidden",
+    height: "100%"
   },
   panel: {
     width: "100%",
