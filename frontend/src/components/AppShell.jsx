@@ -21,7 +21,8 @@ const styles = {
     width: "100vw",
     display: "flex",
     flexDirection: "column",
-    overflow: "hidden"
+    overflow: "hidden",
+    background: "var(--bg)",
   },
   header: {
     padding: "18px 20px",
