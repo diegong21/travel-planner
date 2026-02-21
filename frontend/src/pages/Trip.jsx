@@ -293,8 +293,22 @@ async function generateOptimizedRoute() {
     // 2) Clustering por días
     await apiFetch(`/trip/${tripId}/schedule/cluster`, { method: "POST" });
 
-    // 3) Optimización (orden días + orden intra-día)
-    await apiFetch(`/trip/${tripId}/schedule/optimize`, { method: "POST" });
+    // 3) Optimización (orden días + orden intra-día) + elección de algoritmo
+    const algorithm = "nn_2opt"; // por ejemplo: "nn" | "nn_2opt" | "held_karp" | "hybrid"
+    const heldKarpThreshold = 10;
+    const robustnessRuns = 10;
+    const logMetrics = true;
+
+    const params = new URLSearchParams({
+      algorithm,
+      held_karp_threshold: String(heldKarpThreshold),
+      robustness_runs: String(robustnessRuns),
+      log_metrics: String(logMetrics),
+    });
+
+    await apiFetch(`/trip/${tripId}/schedule/optimize?${params.toString()}`, {
+      method: "POST",
+    });
 
     // 4) Refrescar state
     await loadState();
@@ -308,7 +322,12 @@ async function generateOptimizedRoute() {
 const daysSchedule = state?.schedule?.by_day || {};
 const dayKeys = Object.keys(daysSchedule).sort((a, b) => Number(a) - Number(b));
 
+function selectAllPOIs() {
+  if (!visibleCandidates || visibleCandidates.length === 0) return;
 
+  const allIds = visibleCandidates.map(p => p.id);
+  setSelectedIds(new Set(allIds));
+}
 
   return (
     <AppShell
@@ -324,8 +343,29 @@ const dayKeys = Object.keys(daysSchedule).sort((a, b) => Number(a) - Number(b));
         <section style={styles.left}>
           <div style={styles.headerRow}>
             <div>
-              <div style={styles.h2}>
-                {hasRoute ? "Puntos de interés finales" : `Puntos de interés`}
+              <div style={{ display: "flex", alignItems: "center", width: "100%" }}>
+                <div style={{...styles.h2, flex:1, minWidth:0}}>
+                  {hasRoute ? "Puntos de interés finales" : "Puntos de interés"}
+                  
+                </div>
+
+                {!hasRoute && (
+                  <button
+                    onClick={selectAllPOIs}
+                    style={{
+                      marginLeft: "auto",
+                      fontSize: "12px",
+                      flexShrink: 0,
+                      padding: "4px 8px",
+                      whiteSpace: "nowrap",
+                      cursor: "pointer",
+                      backgroundColor: "#292828",
+                      borderBlockColor: "#7a7979",
+                    }}
+                  >
+                    Seleccionar todos
+                  </button>
+                )}
               </div>
               <div style={styles.small}>
                 {hasRoute ? "Ruta generada y optimizada" : `Mostrando ${visibleCandidates.length} candidatos`}
@@ -499,7 +539,7 @@ const styles = {
   },
   headerRow: {
     display: "flex",
-    justifyContent: "space-between",
+    //justifyContent: "space-between",
     gap: 12,
     alignItems: "center",
     marginBottom: 10,

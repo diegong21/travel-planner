@@ -40,7 +40,8 @@ from app.models.trip_state import TripStateResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 
-
+import logging
+logging.basicConfig(level=logging.INFO)
 
 
 
@@ -368,7 +369,13 @@ def cluster_schedule_endpoint(trip_id: str):
     }
 
 @app.post("/trip/{trip_id}/schedule/optimize")
-def optimize_schedule_endpoint(trip_id: str):
+def optimize_schedule_endpoint(
+    trip_id: str,
+    algorithm: str = "nn",
+    held_karp_threshold: int = 18,
+    robustness_runs: int = 10,
+    log_metrics: bool = True,
+):
     trip = get_trip_by_id(trip_id)
     if not trip:
         raise HTTPException(status_code=404, detail="Viaje no encontrado")
@@ -382,10 +389,18 @@ def optimize_schedule_endpoint(trip_id: str):
     # 1) Reordenar días para que el día 1 sea el más céntrico
     by_day = reorder_days_by_proximity_to_center(by_day, trip["lat"], trip["lon"])
 
-    # 2) Optimizar orden de visita dentro de cada día
-    by_day = optimize_routes_within_days(by_day, trip["lat"], trip["lon"])
+    # 2) Optimizar orden de visita dentro de cada día (con algoritmo)
+    by_day = optimize_routes_within_days(
+        by_day,
+        trip["lat"],
+        trip["lon"],
+        algorithm=algorithm,
+        held_karp_threshold=held_karp_threshold,
+        robustness_runs=robustness_runs,
+        log_metrics=log_metrics,
+    )
 
-    # 3) Resumen (distancias aprox por día)
+    # 3) Resumen (distancias por día)
     summary = build_schedule_summary(by_day, trip["lat"], trip["lon"])
 
     new_schedule = {
@@ -394,6 +409,11 @@ def optimize_schedule_endpoint(trip_id: str):
         "by_day": by_day,
         "summary": summary,
         "optimized": True,
+        "optimizer": {
+            "algorithm": algorithm,
+            "held_karp_threshold": held_karp_threshold,
+            "robustness_runs": robustness_runs,
+        },
     }
 
     save_trip_schedule(trip_id, new_schedule)
@@ -405,7 +425,8 @@ def optimize_schedule_endpoint(trip_id: str):
         "by_day": by_day,
         "summary": summary,
         "optimized": True,
-        "source": "reorder+nearest_neighbor",
+        "source": f"reorder+{algorithm}",
+        "optimizer": new_schedule["optimizer"],
     }
 
 @app.get("/trip/{trip_id}/state", response_model=TripStateResponse)
