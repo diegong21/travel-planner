@@ -137,7 +137,6 @@ export default function Trip() {
 
   // selección local de ids (checkboxes)
   const [selectedIds, setSelectedIds] = useState(new Set());
-  const selectedCount = selectedIds.size;
 
   async function loadState() {
     const data = await apiFetch(`/trip/${tripId}/state`);
@@ -191,15 +190,6 @@ export default function Trip() {
   const hasRoute = Boolean(state?.schedule);
   const candidates = state?.pois_candidates || [];
   const visibleCandidates = candidates;
-  const poisForMap = hasRoute ? (state?.pois_selected || []) : visibleCandidates;
-
-  // límite visual (por si backend devuelve más)
-  const maxCandidates = useMemo(() => {
-    const days = Number(trip?.days || 1);
-    return Math.max(10, days * 15);
-  }, [trip?.days]);
-
-  
 
   function toggleSelected(poiId) {
     setSelectedIds((prev) => {
@@ -210,48 +200,6 @@ export default function Trip() {
     });
   }
 
-  async function saveSelection() {
-    try {
-      setBusy(true);
-      setError("");
-      await apiFetch(`/trip/${tripId}/pois`, {
-        method: "PUT",
-        body: JSON.stringify({
-          selected_ids: Array.from(selectedIds),
-        }),
-      });
-      await loadState();
-    } catch (e) {
-      setError(e.message || "Error guardando la selección");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function rerollPoi(poiId) {
-    // Regla: reroll solo si NO está seleccionado
-    if (selectedIds.has(poiId)) return;
-
-    try {
-      setBusy(true);
-      setError("");
-
-      await apiFetch(`/trip/${tripId}/pois/reroll`, {
-        method: "POST",
-        body: JSON.stringify({
-          discard_id: poiId,
-          radius_m: 7000,
-          apply: true, // reemplaza el POI en candidatos en backend
-        }),
-      });
-
-      await loadState();
-    } catch (e) {
-      setError(e.message || "Error haciendo reroll");
-    } finally {
-      setBusy(false);
-    }
-  }
 
   if (loading) {
     return (
@@ -329,6 +277,7 @@ function selectAllPOIs() {
   setSelectedIds(new Set(allIds));
 }
 
+
   return (
     <AppShell
       title="Travel Planner"
@@ -398,7 +347,9 @@ function selectAllPOIs() {
       {visibleCandidates.map((poi) => {
         const checked = selectedIds.has(poi.id);
         const score = getPoiScore(poi);
-        const interest = getPoiInterest(poi);
+        const mapped = Array.isArray(poi.matched_interests) && poi.matched_interests.length
+          ? poi.matched_interests
+          : [];
 
         return (
           <li
@@ -442,8 +393,27 @@ function selectAllPOIs() {
                     <strong>{score !== null ? score.toFixed(3) : "—"}</strong>
                   </span>
 
-                  <span style={styles.pill}>
-                    Interés: <strong>{interest ? String(interest) : "—"}</strong>
+                  <span style={{ ...styles.pill, marginLeft: 12 }}>
+                    Intereses:&nbsp;
+                    {mapped.length ? (
+                      mapped.map((it) => (
+                        <span
+                          key={it}
+                          style={{
+                            display: "inline-block",
+                            padding: "2px 8px",
+                            borderRadius: 999,
+                            fontSize: 12,
+                            marginRight: 6,
+                            border: "1px solid rgba(255,255,255,0.2)",
+                          }}
+                        >
+                          {it}
+                        </span>
+                      ))
+                    ) : (
+                      <span>—</span>
+                    )}
                   </span>
                 </div>
               </div>

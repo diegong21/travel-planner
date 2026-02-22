@@ -12,8 +12,6 @@ from app.services.trips import (
     get_trip_pois,
     save_trip_pois,
     save_trip_pois_selected,
-    add_seen_ids,
-    replace_selected_poi,
     set_trip_status,
     get_pois_cache,
     save_pois_cache,
@@ -27,9 +25,6 @@ from app.services.overpass_normalizer import normalize_overpass_elements
 from app.services.scoring_final import score_pois, sort_and_limit
 from app.models.poi_selection import POISelectionRequest, POISelectionResponse
 from app.services.trips import get_trip_pois, save_trip_pois_all, save_trip_pois_selected
-from app.models.poi_reroll import POIRerollRequest, POIRerollResponse
-from app.services.trips import add_seen_ids, replace_selected_poi
-from app.services.similarity import tags_to_set, jaccard
 from app.services.clustering import cluster_pois_by_days
 from app.services.schedule_optimizer import (
     reorder_days_by_proximity_to_center,
@@ -161,7 +156,12 @@ def get_trip_pois_endpoint(trip_id: str, radius_m: int = 7000, limit: int = 60):
 
     # 4) Normalizar + scoring + ordenar
     elements = data.get("elements", [])
-    pois = normalize_overpass_elements(elements)
+    pois = normalize_overpass_elements(elements, requested_interests=interests)
+
+    if pois:
+        print("AFTER NORMALIZE keys:", pois[0].keys())
+        print("AFTER NORMALIZE matched_interests:", pois[0].get("matched_interests"))
+        print("AFTER NORMALIZE tags_count:", len(pois[0].get("tags", {})))
 
     # Si Overpass devuelve poco, seguimos devolviendo lo que haya (no es error)
     pois = score_pois(
@@ -171,6 +171,11 @@ def get_trip_pois_endpoint(trip_id: str, radius_m: int = 7000, limit: int = 60):
         interests=interests,
         radius_m=radius_m,
     )
+
+    if pois:
+        print("AFTER SCORE keys:", pois[0].keys())
+        print("AFTER SCORE matched_interests:", pois[0].get("matched_interests"))
+        print("AFTER SCORE tags_count:", len(pois[0].get("tags", {})))
 
     pois = sort_and_limit(pois, limit=limit)
 
@@ -242,90 +247,6 @@ def put_trip_pois_selection(trip_id: str, payload: POISelectionRequest):
         "selected_count": len(selected),
         "pois": selected,
         "message": "Selección de POIs guardada correctamente",
-    }
-
-
-@app.post("/trip/{trip_id}/pois/reroll", response_model=POIRerollResponse)
-def reroll_poi(trip_id: str, payload: POIRerollRequest):
-    trip = get_trip_by_id(trip_id)
-    if not trip:
-        raise HTTPException(status_code=404, detail="Viaje no encontrado")
-
-    doc = get_trip_pois(trip_id)
-    if not doc or (not doc.get("pois_all") and not doc.get("pois")):
-        raise HTTPException(status_code=409, detail="No hay POIs candidatos. Llama primero a GET /trip/{trip_id}/pois")
-
-    candidates = doc.get("pois_all") or doc.get("pois") or []
-    selected = doc.get("pois_selected") or doc.get("pois") or []
-    seen_ids = set(doc.get("seen_ids") or [])
-
-    discard_id = payload.discard_id
-    discard_poi = next((p for p in candidates if p.get("id") == discard_id), None) \
-                  or next((p for p in selected if p.get("id") == discard_id), None)
-
-    if not discard_poi:
-        raise HTTPException(status_code=400, detail="discard_id no encontrado en candidatos/seleccionados")
-
-    # --- 1) Construir conjunto de IDs a excluir (ya vistos/seleccionados/candidatos actuales) ---
-    exclude_ids = set(seen_ids)
-    exclude_ids.update([p.get("id") for p in candidates if p.get("id")])
-    exclude_ids.update([p.get("id") for p in selected if p.get("id")])
-    exclude_ids.add(discard_id)
-
-    # --- 2) Consultar Overpass para un pool amplio de alternativas ---
-    interests = trip.get("interests", [])
-    kv_filters, key_exists = interests_to_overpass_filters(interests)
-
-    query = build_overpass_query(
-        lat=trip["lat"],
-        lon=trip["lon"],
-        radius_m=payload.radius_m,
-        kv_filters=kv_filters,
-        key_exists=key_exists,
-        timeout_s=30,
-    )
-
-    try:
-        data = run_overpass_query(query)
-    except OverpassError as e:
-        raise HTTPException(status_code=502, detail=str(e))
-
-    pois = normalize_overpass_elements(data.get("elements", []))
-    pois = score_pois(pois, trip["lat"], trip["lon"], interests, payload.radius_m)
-    pois = sort_and_limit(pois, limit=max(payload.limit_candidates, 50))
-
-    # --- 3) Filtrar "no repetir" ---
-    filtered = [p for p in pois if p.get("id") and p["id"] not in exclude_ids]
-
-    if not filtered:
-        raise HTTPException(
-            status_code=404,
-            detail="No se han encontrado POIs alternativos nuevos (prueba a ampliar radius_m)",
-        )
-
-    # --- 4) Elegir el más similar al descartado (Jaccard tags + score final) ---
-    disc_set = tags_to_set(discard_poi.get("tags", {}))
-
-    def reroll_rank(p):
-        sim = jaccard(disc_set, tags_to_set(p.get("tags", {})))
-        base = p.get("final_score", 0.0)
-        return (0.7 * sim) + (0.3 * base)
-
-    suggested = sorted(filtered, key=reroll_rank, reverse=True)[0]
-
-    # --- 5) Persistir que ya se sugirió este POI (para no repetir) ---
-    add_seen_ids(trip_id, [suggested["id"]])
-
-    # (Opcional) Aplicar reemplazo automático en selección
-    if payload.apply:
-        replace_selected_poi(trip_id, discard_id, suggested)
-
-    return {
-        "trip_id": trip_id,
-        "discarded_id": discard_id,
-        "suggested_poi": suggested,
-        "excluded_count": len(exclude_ids),
-        "source": "overpass",
     }
 
 
