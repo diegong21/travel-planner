@@ -1,0 +1,2263 @@
+{
+  "trip_id": "f19c5ec6-a114-4345-842a-7876d83993c6",
+  "days": 4,
+  "counts": {
+    "1": 31,
+    "2": 3,
+    "3": 11,
+    "4": 15
+  },
+  "by_day": {
+    "1": [
+      {
+        "id": "osm:way/166565579",
+        "osm_type": "way",
+        "osm_id": "166565579",
+        "name": "Palau Güell",
+        "lat": 41.3788127,
+        "lon": 2.1742337,
+        "matched_interests": [
+          "arquitectura",
+          "arte",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arquitectura",
+            "key": "building",
+            "value": "palace"
+          },
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "castle"
+          }
+        ],
+        "tags": {
+          "building": "palace",
+          "historic": "castle",
+          "opening_hours": "Apr-Oct: 10:00-20:00; Nov-Mar: 10:00-17:30",
+          "tourism": "attraction",
+          "website": "https://inici.palauguell.cat/",
+          "wikidata": "Q597051",
+          "wikipedia": "ca:Palau Güell"
+        },
+        "distance_km": 0.481,
+        "distance_score": 1.0,
+        "interest_score": 1.0,
+        "completeness_score": 0.5105,
+        "importance_score": 0.8454,
+        "final_score": 0.8325,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:relation/3338150",
+        "osm_type": "relation",
+        "osm_id": "3338150",
+        "name": "Palau del Lloctinent",
+        "lat": 41.3840373,
+        "lon": 2.1771789,
+        "matched_interests": [
+          "arquitectura",
+          "arte",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arquitectura",
+            "key": "building",
+            "value": "palace"
+          },
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "castle"
+          }
+        ],
+        "tags": {
+          "amenity": "library",
+          "building": "palace",
+          "historic": "castle",
+          "tourism": "attraction",
+          "website": "https://patrimoni.gencat.cat/ca/coleccio/arxiu-de-la-corona-darago",
+          "wikidata": "Q126089230",
+          "wikipedia": "ca:Palau del Lloctinent"
+        },
+        "distance_km": 0.162,
+        "distance_score": 1.0,
+        "interest_score": 1.0,
+        "completeness_score": 0.2903,
+        "importance_score": 0.8454,
+        "final_score": 0.7885,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:relation/7363116",
+        "osm_type": "relation",
+        "osm_id": "7363116",
+        "name": "Saló del Tinell",
+        "lat": 41.3843126,
+        "lon": 2.1771148,
+        "matched_interests": [
+          "arquitectura",
+          "arte",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arquitectura",
+            "key": "building",
+            "value": "palace"
+          },
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "castle"
+          }
+        ],
+        "tags": {
+          "building": "palace",
+          "historic": "castle",
+          "tourism": "museum",
+          "wikidata": "Q9073184",
+          "wikipedia": "ca:Saló del Tinell"
+        },
+        "distance_km": 0.193,
+        "distance_score": 1.0,
+        "interest_score": 1.0,
+        "completeness_score": 0.0,
+        "importance_score": 0.8553,
+        "final_score": 0.7349,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:relation/2874767",
+        "osm_type": "relation",
+        "osm_id": "2874767",
+        "name": "Palau de la Generalitat de Catalunya",
+        "lat": 41.3831095,
+        "lon": 2.1763183,
+        "matched_interests": [
+          "arquitectura",
+          "arte",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arquitectura",
+            "key": "building",
+            "value": "palace"
+          },
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "castle"
+          }
+        ],
+        "tags": {
+          "building": "palace",
+          "historic": "castle",
+          "tourism": "attraction",
+          "wikidata": "Q599118",
+          "wikipedia": "ca:Palau de la Generalitat de Catalunya"
+        },
+        "distance_km": 0.086,
+        "distance_score": 1.0,
+        "interest_score": 1.0,
+        "completeness_score": 0.0,
+        "importance_score": 0.8454,
+        "final_score": 0.7304,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:way/51260215",
+        "osm_type": "way",
+        "osm_id": "51260215",
+        "name": "Basílica de Santa Maria del Mar",
+        "lat": 41.3838035,
+        "lon": 2.1820034,
+        "matched_interests": [
+          "arquitectura",
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arquitectura",
+            "key": "building",
+            "value": "church"
+          },
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          }
+        ],
+        "tags": {
+          "amenity": "place_of_worship",
+          "building": "church",
+          "contact:website": "https://www.santamariadelmarbarcelona.org/",
+          "opening_hours": "Mo-Su 10:00-20:30",
+          "tourism": "attraction",
+          "wikidata": "Q908802",
+          "wikipedia": "ca:Santa Maria del Mar"
+        },
+        "distance_km": 0.433,
+        "distance_score": 1.0,
+        "interest_score": 0.6667,
+        "completeness_score": 0.5105,
+        "importance_score": 0.7981,
+        "final_score": 0.7279,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:way/625295824",
+        "osm_type": "way",
+        "osm_id": "625295824",
+        "name": "Parròquia Basílica de Santa Maria del Pi",
+        "lat": 41.3820422,
+        "lon": 2.1739172,
+        "matched_interests": [
+          "arquitectura",
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arquitectura",
+            "key": "building",
+            "value": "church"
+          },
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          }
+        ],
+        "tags": {
+          "amenity": "place_of_worship",
+          "building": "church",
+          "opening_hours": "Mo-Th 18:00-20:00; Fr,Sa 09:30-11:00, 18:00-20:00; Su,PH 11:00-13:00",
+          "tourism": "attraction",
+          "website": "www.basilicadelpi.cat",
+          "wikidata": "Q2293331",
+          "wikipedia": "ca:Santa Maria del Pi"
+        },
+        "distance_km": 0.27,
+        "distance_score": 1.0,
+        "interest_score": 0.6667,
+        "completeness_score": 0.5105,
+        "importance_score": 0.7981,
+        "final_score": 0.7279,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:relation/3298476",
+        "osm_type": "relation",
+        "osm_id": "3298476",
+        "name": "Catedral de la Santa Creu i Santa Eulàlia",
+        "lat": 41.3839273,
+        "lon": 2.1763464,
+        "matched_interests": [
+          "arquitectura",
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arquitectura",
+            "key": "building",
+            "value": "cathedral"
+          },
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          }
+        ],
+        "tags": {
+          "amenity": "place_of_worship",
+          "building": "cathedral",
+          "opening_hours": "Mo-Fr 09:30-18:30; Sa 09:30-17:15; Su,PH 14:00-17:00",
+          "tourism": "attraction",
+          "website": "https://www.catedralbcn.org/",
+          "wikidata": "Q17155",
+          "wikipedia": "ca:Catedral de Barcelona"
+        },
+        "distance_km": 0.162,
+        "distance_score": 1.0,
+        "interest_score": 0.6667,
+        "completeness_score": 0.5105,
+        "importance_score": 0.7981,
+        "final_score": 0.7279,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:way/38655102",
+        "osm_type": "way",
+        "osm_id": "38655102",
+        "name": "Via Sepulcral Romana",
+        "lat": 41.3842513,
+        "lon": 2.1721725,
+        "matched_interests": [
+          "arte",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "archaeological_site"
+          }
+        ],
+        "tags": {
+          "historic": "archaeological_site",
+          "opening_hours": "Tu 11:00-14:00; Su 11:00-15:00, 16:00-19:00",
+          "tourism": "attraction",
+          "wikidata": "Q15136682",
+          "wikipedia": "ca:Via sepulcral de la plaça de la Vila de Madrid"
+        },
+        "distance_km": 0.449,
+        "distance_score": 1.0,
+        "interest_score": 0.6667,
+        "completeness_score": 0.3103,
+        "importance_score": 0.8454,
+        "final_score": 0.7091,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:way/126451774",
+        "osm_type": "way",
+        "osm_id": "126451774",
+        "name": "Monument a Colom",
+        "lat": 41.3758015,
+        "lon": 2.1777736,
+        "matched_interests": [
+          "arte",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "monument"
+          }
+        ],
+        "tags": {
+          "building": "yes",
+          "historic": "monument",
+          "phone": "+34 932 85 38 32",
+          "tourism": "attraction",
+          "wikidata": "Q2288815",
+          "wikipedia": "ca:Monument a Colom"
+        },
+        "distance_km": 0.756,
+        "distance_score": 1.0,
+        "interest_score": 0.6667,
+        "completeness_score": 0.1575,
+        "importance_score": 0.8454,
+        "final_score": 0.6786,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:node/673264230",
+        "osm_type": "node",
+        "osm_id": "673264230",
+        "name": "Museu de la Música",
+        "lat": 41.3988917,
+        "lon": 2.1855755,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "contact:phone": "+34932563650",
+          "opening_hours": "Tu-We,Fr 10:00-18:00; Th 10:00-23:15; Sa,Su 10:00-19:00; Dec 24; Dec 31; Jan 05 10:00-15:00; PH,Mo off",
+          "tourism": "museum",
+          "website": "https://www.bcn.cat/museumusica/",
+          "wikidata": "Q5016197",
+          "wikipedia": "ca:Museu de la Música de Barcelona"
+        },
+        "distance_km": 1.948,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:node/1643199193",
+        "osm_type": "node",
+        "osm_id": "1643199193",
+        "name": "Museu d'Història de la Ciutat",
+        "lat": 41.383921,
+        "lon": 2.1776778,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "contact:phone": "+34932562122",
+          "opening_hours": "Mo-Sa 10:00-19:00; Su 10:00-20:00",
+          "tourism": "museum",
+          "website": "https://ajuntament.barcelona.cat/museuhistoria/",
+          "wikidata": "Q3571337",
+          "wikipedia": "ca:Museu d'Història de Barcelona"
+        },
+        "distance_km": 0.157,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:node/3647299861",
+        "osm_type": "node",
+        "osm_id": "3647299861",
+        "name": "Museu Europeu d'Art Modern",
+        "lat": 41.3850115,
+        "lon": 2.1804656,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "opening_hours": "Tu-Th,Su 11:00-19:00; Fr,Sa 11:00-20:00; Dec 25 off; Dec 26 off",
+          "phone": "+34 934 186 891",
+          "tourism": "museum",
+          "website": "https://www.meam.es/ca/",
+          "wikidata": "Q1872977",
+          "wikipedia": "ca:Museu Europeu d'Art Modern"
+        },
+        "distance_km": 0.391,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:node/5661441924",
+        "osm_type": "node",
+        "osm_id": "5661441924",
+        "name": "Museu de Cultures del Món",
+        "lat": 41.3847951,
+        "lon": 2.1810008,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "opening_hours": "Tu-Sa 10:00-19:00; PH,Su 10:00-21:45; Dec 25,Jan 01,May 01,Jun 24 closed",
+          "phone": "+34932562300",
+          "tourism": "museum",
+          "website": "https://www.barcelona.cat/museu-etnologic-culturesmon/",
+          "wikidata": "Q11938072",
+          "wikipedia": "ca:Museu de Cultures del Món"
+        },
+        "distance_km": 0.41,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:node/6742154244",
+        "osm_type": "node",
+        "osm_id": "6742154244",
+        "name": "Museu d'Història de Catalunya",
+        "lat": 41.3806173,
+        "lon": 2.1859682,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "opening_hours": "Tu, Th-Sa 10:00-19:00, 09:00-18:00; Su 10:00-14:30; We 10:00-20:00",
+          "phone": "+34 932 25 47 00",
+          "tourism": "museum",
+          "website": "https://mhcat.cat",
+          "wikidata": "Q1753029",
+          "wikipedia": "ca:Museu d'Història de Catalunya"
+        },
+        "distance_km": 0.774,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:way/36930946",
+        "osm_type": "way",
+        "osm_id": "36930946",
+        "name": "Museu d'Art Contemporani de Barcelona",
+        "lat": 41.3830995,
+        "lon": 2.166748,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "public",
+          "opening_hours": "Mo, We-Fr 11:00-19:30; Sa 10:00-20:00; Su, PH 10:00-15:00",
+          "phone": "+34934120810",
+          "tourism": "museum",
+          "website": "https://www.macba.cat/",
+          "wikidata": "Q1067140",
+          "wikipedia": "ca:Museu d'Art Contemporani de Barcelona"
+        },
+        "distance_km": 0.863,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:way/136060835",
+        "osm_type": "way",
+        "osm_id": "136060835",
+        "name": "El Born: Museu d'Història de Barcelona",
+        "lat": 41.3858311,
+        "lon": 2.1838008,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "market",
+          "opening_hours": "Mar-Oct Tu-Su, PH 10:00-20:00; Nov-Feb Tu-Sa 10:00-19:00, Su, PH 10:00-20:00; Dec-26 10:00-14:30; 01-01 off, 05-01 off, 06-24 off, 12-25 off",
+          "phone": "+34 93 256 68 51",
+          "tourism": "museum",
+          "website": "http://elbornculturaimemoria.barcelona.cat",
+          "wikidata": "Q921152",
+          "wikipedia": "ca:Mercat del Born"
+        },
+        "distance_km": 0.668,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:way/167056918",
+        "osm_type": "way",
+        "osm_id": "167056918",
+        "name": "Museu de la Xocolata",
+        "lat": 41.3871081,
+        "lon": 2.1817252,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "amenity": "cafe",
+          "contact:phone": "+34 932687878",
+          "contact:website": "http://www.museuxocolata.cat/",
+          "opening_hours": "Mo-Sa 10:00-19:00; Su 10:00-15:00",
+          "shop": "deli",
+          "tourism": "museum",
+          "wikidata": "Q2890127",
+          "wikipedia": "ca:Museu de la Xocolata"
+        },
+        "distance_km": 0.636,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:way/188938001",
+        "osm_type": "way",
+        "osm_id": "188938001",
+        "name": "Museu Picasso",
+        "lat": 41.385097,
+        "lon": 2.1812358,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "contact:website": "http://museupicasso.bcn.cat/",
+          "opening_hours": "Mo 10:00-17:00; Tu-Su 09:00-19:00; Th 09:00-21:30; Dec 24,Dec 31: 09:00-14:00; Jan 05: 09:00-17:00; Jan 01,May 01,Jun 24,Dec 25: off",
+          "phone": "+34 932563000",
+          "tourism": "museum",
+          "wikidata": "Q1050032",
+          "wikipedia": "ca:Museu Picasso de Barcelona"
+        },
+        "distance_km": 0.446,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:way/454488169",
+        "osm_type": "way",
+        "osm_id": "454488169",
+        "name": "Museu Frederic Marès",
+        "lat": 41.3843847,
+        "lon": 2.1767744,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "contact:phone": "+34 932563500",
+          "contact:website": "http://www.museumares.bcn.cat/",
+          "opening_hours": "Tu-Sa 10:00-19:00; Su 11:00-20:00; Jan 1 off; May 1 off; Dec 25 off; Dec 26 off",
+          "tourism": "museum",
+          "wikidata": "Q1630272",
+          "wikipedia": "ca:Museu Frederic Marès"
+        },
+        "distance_km": 0.202,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:relation/2873579",
+        "osm_type": "relation",
+        "osm_id": "2873579",
+        "name": "Centre de Cultura Contemporània de Barcelona",
+        "lat": 41.3837153,
+        "lon": 2.1665783,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "public",
+          "opening_hours": "PH,Tu-Su 11:00-20:00; Jan 05,Jan 06,Dec 24,Dec 26,Dec 31: 11:00-15:00; Jan 01,Dec 25: Su closed",
+          "phone": "+34933064100",
+          "tourism": "museum",
+          "website": "https://cccb.org",
+          "wikidata": "Q2945260",
+          "wikipedia": "ca:Centre de Cultura Contemporània de Barcelona"
+        },
+        "distance_km": 0.885,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:relation/7364286",
+        "osm_type": "relation",
+        "osm_id": "7364286",
+        "name": "Museu Diocesà",
+        "lat": 41.3845857,
+        "lon": 2.1762766,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "government",
+          "opening_hours": "Mo-Su,PH 09:30-20:00; Jan 1 off; Dec 25 off",
+          "phone": "+34 93 315 22 13",
+          "tourism": "museum",
+          "website": "https://museudiocesa.esglesia.barcelona/",
+          "wikidata": "Q11941419",
+          "wikipedia": "ca:Pia Almoina de Barcelona"
+        },
+        "distance_km": 0.233,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:relation/14531953",
+        "osm_type": "relation",
+        "osm_id": "14531953",
+        "name": "Museu Marítim",
+        "lat": 41.3753128,
+        "lon": 2.1758566,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "yes",
+          "opening_hours": "10:00-20:00",
+          "phone": "+34 933 42 99 20",
+          "tourism": "museum",
+          "website": "https://www.mmb.cat/",
+          "wikidata": "Q1286354",
+          "wikipedia": "ca:Museu Marítim de Barcelona"
+        },
+        "distance_km": 0.814,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:relation/6056831",
+        "osm_type": "relation",
+        "osm_id": "6056831",
+        "name": "Disseny Hub Barcelona (DHUB)",
+        "lat": 41.4025659,
+        "lon": 2.1880105,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "yes",
+          "opening_hours": "Mo 15:30-21:00; Tu-Su 09:00-21:00; Aug Mo off; Jan 1 off; May 1 off; Jun 24 off; Dec 25 off; PH off",
+          "phone": "+34932566800",
+          "tourism": "museum",
+          "website": "https://www.dissenyhub.barcelona/ca",
+          "wikidata": "Q46230324",
+          "wikipedia": "ca:Disseny Hub Barcelona"
+        },
+        "distance_km": 2.402,
+        "distance_score": 0.9935,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6652,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:way/377216661",
+        "osm_type": "way",
+        "osm_id": "377216661",
+        "name": "Palau de la Música Catalana",
+        "lat": 41.3875838,
+        "lon": 2.1752198,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          }
+        ],
+        "tags": {
+          "amenity": "theatre",
+          "opening_hours": "Mo-Su 09:00-15:30",
+          "phone": "+34 93 295 72 00",
+          "tourism": "attraction",
+          "website": "https://www.palaumusica.cat/",
+          "wikidata": "Q327940",
+          "wikipedia": "ca:Palau de la Música Catalana"
+        },
+        "distance_km": 0.577,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.7981,
+        "final_score": 0.66,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:relation/6288735",
+        "osm_type": "relation",
+        "osm_id": "6288735",
+        "name": "Mercat de Sant Josep - La Boqueria",
+        "lat": 41.3817347,
+        "lon": 2.1715777,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          }
+        ],
+        "tags": {
+          "amenity": "marketplace",
+          "building": "yes",
+          "opening_hours": "Mo-Sa 08:00-20:30",
+          "phone": "+34 93 318 25 84",
+          "tourism": "attraction",
+          "website": "https://www.boqueria.barcelona/",
+          "wikidata": "Q1334899",
+          "wikipedia": "ca:Mercat de la Boqueria"
+        },
+        "distance_km": 0.468,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.7981,
+        "final_score": 0.66,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:node/6982850087",
+        "osm_type": "node",
+        "osm_id": "6982850087",
+        "name": "Arxiu Fotogràfic de Barcelona",
+        "lat": 41.3869124,
+        "lon": 2.1817909,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "opening_hours": "Mo-Fr 10:00-19:00",
+          "tourism": "museum",
+          "website": "https://ajuntament.barcelona.cat/arxiumunicipal/arxiufotografic/ca",
+          "wikidata": "Q11906811",
+          "wikipedia": "ca:Arxiu Fotogràfic de Barcelona"
+        },
+        "distance_km": 0.622,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5105,
+        "importance_score": 0.8111,
+        "final_score": 0.6504,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:way/33570473",
+        "osm_type": "way",
+        "osm_id": "33570473",
+        "name": "Centre Martorell d'Exposicions",
+        "lat": 41.3871315,
+        "lon": 2.1843652,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "yes",
+          "contact:phone": "+34932562222",
+          "contact:website": "http://museuciencies.cat/visitans/em-museu-martorell",
+          "historic": "yes",
+          "tourism": "museum",
+          "wikidata": "Q11938056",
+          "wikipedia": "ca:Centre Martorell d'Exposicions"
+        },
+        "distance_km": 0.791,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.4021,
+        "importance_score": 0.8553,
+        "final_score": 0.6486,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:relation/2873443",
+        "osm_type": "relation",
+        "osm_id": "2873443",
+        "name": "Parròquia Major de Santa Anna",
+        "lat": 41.3858696,
+        "lon": 2.1714865,
+        "matched_interests": [
+          "arquitectura",
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arquitectura",
+            "key": "building",
+            "value": "church"
+          },
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          }
+        ],
+        "tags": {
+          "amenity": "place_of_worship",
+          "building": "church",
+          "tourism": "attraction",
+          "wikidata": "Q5117140",
+          "wikipedia": "ca:Santa Anna de Barcelona"
+        },
+        "distance_km": 0.592,
+        "distance_score": 1.0,
+        "interest_score": 0.6667,
+        "completeness_score": 0.0,
+        "importance_score": 0.7981,
+        "final_score": 0.6258,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:relation/2874766",
+        "osm_type": "relation",
+        "osm_id": "2874766",
+        "name": "Palau Episcopal",
+        "lat": 41.3838195,
+        "lon": 2.1753128,
+        "matched_interests": [
+          "arquitectura",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arquitectura",
+            "key": "building",
+            "value": "palace"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "castle"
+          }
+        ],
+        "tags": {
+          "building": "palace",
+          "historic": "castle",
+          "wikidata": "Q12254809",
+          "wikipedia": "ca:Palau Episcopal de Barcelona"
+        },
+        "distance_km": 0.201,
+        "distance_score": 1.0,
+        "interest_score": 0.6667,
+        "completeness_score": 0.0,
+        "importance_score": 0.7981,
+        "final_score": 0.6258,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:relation/8911639",
+        "osm_type": "relation",
+        "osm_id": "8911639",
+        "name": "Casa Padellàs",
+        "lat": 41.3839897,
+        "lon": 2.1777594,
+        "matched_interests": [
+          "arquitectura",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arquitectura",
+            "key": "building",
+            "value": "palace"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "castle"
+          }
+        ],
+        "tags": {
+          "building": "palace",
+          "historic": "castle",
+          "wikidata": "Q14924660",
+          "wikipedia": "ca:Casa Padellàs"
+        },
+        "distance_km": 0.167,
+        "distance_score": 1.0,
+        "interest_score": 0.6667,
+        "completeness_score": 0.0,
+        "importance_score": 0.7981,
+        "final_score": 0.6258,
+        "cluster": 0,
+        "day": 1
+      },
+      {
+        "id": "osm:relation/8955887",
+        "osm_type": "relation",
+        "osm_id": "8955887",
+        "name": "Palau Centelles",
+        "lat": 41.3815659,
+        "lon": 2.1770601,
+        "matched_interests": [
+          "arquitectura",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arquitectura",
+            "key": "building",
+            "value": "palace"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "castle"
+          }
+        ],
+        "tags": {
+          "building": "palace",
+          "historic": "castle",
+          "wikidata": "Q18005307",
+          "wikipedia": "ca:Palau Centelles"
+        },
+        "distance_km": 0.113,
+        "distance_score": 1.0,
+        "interest_score": 0.6667,
+        "completeness_score": 0.0,
+        "importance_score": 0.7981,
+        "final_score": 0.6258,
+        "cluster": 0,
+        "day": 1
+      }
+    ],
+    "2": [
+      {
+        "id": "osm:way/192944873",
+        "osm_type": "way",
+        "osm_id": "192944873",
+        "name": "Can Framis",
+        "lat": 41.4031548,
+        "lon": 2.1949764,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "industrial",
+          "opening_hours": "Tu-Sa 11:00-18:00; Jan 05,Mar 29: Su 11:00-14:00; PH closed",
+          "phone": "+34933208736",
+          "tourism": "museum",
+          "website": "https://www.fundaciovilacasas.com/ca/museu/museu-can-framis-barcelona",
+          "wikidata": "Q15623912",
+          "wikipedia": "ca:Museu Can Framis"
+        },
+        "distance_km": 2.732,
+        "distance_score": 0.9786,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6637,
+        "cluster": 1,
+        "day": 2
+      },
+      {
+        "id": "osm:relation/13694943",
+        "osm_type": "relation",
+        "osm_id": "13694943",
+        "name": "Arc Adrianenc",
+        "lat": 41.4291634,
+        "lon": 2.2125651,
+        "matched_interests": [
+          "arte",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "monument"
+          }
+        ],
+        "tags": {
+          "building": "yes",
+          "historic": "monument",
+          "opening_hours": "24/7",
+          "tourism": "attraction",
+          "wikidata": "Q20985002",
+          "wikipedia": "ca:Arc adrianenc"
+        },
+        "distance_km": 5.966,
+        "distance_score": 0.3709,
+        "interest_score": 0.6667,
+        "completeness_score": 0.3103,
+        "importance_score": 0.8454,
+        "final_score": 0.6462,
+        "cluster": 1,
+        "day": 2
+      },
+      {
+        "id": "osm:node/12409911456",
+        "osm_type": "node",
+        "osm_id": "12409911456",
+        "name": "Museu de Ciències Naturals de Barcelona",
+        "lat": 41.4111252,
+        "lon": 2.2210522,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "opening_hours": "Tu-Fr 10:00-17:00; Sa 10:00-19:00; Su 10:00-20:00; Mar-Sep Tu-Sa 10:00-19:00; PH 10:00-20:00; Jan 1 off; May 1 off; Jun 24 off; Dec 25 off",
+          "phone": "+34 932 56 60 02",
+          "tourism": "museum",
+          "website": "https://museuciencies.cat",
+          "wikidata": "Q2842986",
+          "wikipedia": "ca:Edifici Fòrum"
+        },
+        "distance_km": 4.851,
+        "distance_score": 0.6749,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6333,
+        "cluster": 1,
+        "day": 2
+      }
+    ],
+    "3": [
+      {
+        "id": "osm:way/124189501",
+        "osm_type": "way",
+        "osm_id": "124189501",
+        "name": "Palau Robert",
+        "lat": 41.3960644,
+        "lon": 2.1594146,
+        "matched_interests": [
+          "arte",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "castle"
+          }
+        ],
+        "tags": {
+          "historic": "castle",
+          "opening_hours": "Mo-Sa 10:00-20:00; Su,PH 10:00-14:30",
+          "tourism": "museum",
+          "website": "https://palaurobert.gencat.cat/ca/inici/",
+          "wikidata": "Q3750949",
+          "wikipedia": "ca:Palau Robert"
+        },
+        "distance_km": 2.102,
+        "distance_score": 0.9996,
+        "interest_score": 0.6667,
+        "completeness_score": 0.5105,
+        "importance_score": 0.8553,
+        "final_score": 0.7536,
+        "cluster": 2,
+        "day": 3
+      },
+      {
+        "id": "osm:relation/9194723",
+        "osm_type": "relation",
+        "osm_id": "9194723",
+        "name": "Basílica de la Sagrada Família",
+        "lat": 41.4035047,
+        "lon": 2.1742801,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          }
+        ],
+        "tags": {
+          "amenity": "place_of_worship",
+          "building": "basilica",
+          "historic": "heritage",
+          "opening_hours": "Mo-Su 09:00-20:00",
+          "tourism": "attraction",
+          "url": "http://www.sagradafamilia.cat",
+          "website": "http://www.sagradafamilia.org",
+          "wikidata": "Q48435",
+          "wikipedia": "ca:Temple Expiatori de la Sagrada Família"
+        },
+        "distance_km": 2.338,
+        "distance_score": 0.9954,
+        "interest_score": 0.3333,
+        "completeness_score": 0.6321,
+        "importance_score": 0.8454,
+        "final_score": 0.6897,
+        "cluster": 2,
+        "day": 3
+      },
+      {
+        "id": "osm:way/132514125",
+        "osm_type": "way",
+        "osm_id": "132514125",
+        "name": "Casa Vicens",
+        "lat": 41.4034992,
+        "lon": 2.1506266,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          }
+        ],
+        "tags": {
+          "building": "house",
+          "historic": "heritage",
+          "opening_hours": "PH,Mo-Su 10:00-20:00; Dec 25,Jan 01,Jan 06: off",
+          "phone": "+34 935 47 59 80",
+          "tourism": "attraction",
+          "website": "https://casavicens.org/",
+          "wikidata": "Q746333",
+          "wikipedia": "ca:Casa Vicens"
+        },
+        "distance_km": 3.206,
+        "distance_score": 0.9418,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8454,
+        "final_score": 0.6754,
+        "cluster": 2,
+        "day": 3
+      },
+      {
+        "id": "osm:node/1962723905",
+        "osm_type": "node",
+        "osm_id": "1962723905",
+        "name": "Museu Tàpies",
+        "lat": 41.3916216,
+        "lon": 2.1636636,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "opening_hours": "Tu-Sa 10:00-19:00; Su 10:00-15:00; Jan 1 off; Jan 6 off; Dec 25 off; Dec 26 off",
+          "phone": "+34 934 870 315",
+          "tourism": "museum",
+          "website": "https://museutapies.org/",
+          "wikidata": "Q2447148",
+          "wikipedia": "ca:Fundació Antoni Tàpies"
+        },
+        "distance_km": 1.504,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 2,
+        "day": 3
+      },
+      {
+        "id": "osm:node/6357834157",
+        "osm_type": "node",
+        "osm_id": "6357834157",
+        "name": "Museu Egipci",
+        "lat": 41.3936228,
+        "lon": 2.1647396,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "opening_hours": "Mo-Fr 10:00-14:00,16:00-19:30; Sa 10:00-15:00,16:00-19:30; Su 10:00-14:00; PH off",
+          "phone": "+34 934 880 188",
+          "tourism": "museum",
+          "website": "https://www.museuegipci.com/",
+          "wikidata": "Q11694517",
+          "wikipedia": "ca:Museu Egipci de Barcelona"
+        },
+        "distance_km": 1.602,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 2,
+        "day": 3
+      },
+      {
+        "id": "osm:relation/9160905",
+        "osm_type": "relation",
+        "osm_id": "9160905",
+        "name": "Can Serra",
+        "lat": 41.3956894,
+        "lon": 2.157748,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          }
+        ],
+        "tags": {
+          "building": "public",
+          "opening_hours": "Mo-Fr 09:00-13:00",
+          "phone": "+34 934022222",
+          "tourism": "attraction",
+          "website": "https://www.diba.cat/web/recintes/can-serra",
+          "wikidata": "Q3661167",
+          "wikipedia": "ca:Casa Serra"
+        },
+        "distance_km": 2.173,
+        "distance_score": 0.9988,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.7981,
+        "final_score": 0.6599,
+        "cluster": 2,
+        "day": 3
+      },
+      {
+        "id": "osm:relation/7422814",
+        "osm_type": "relation",
+        "osm_id": "7422814",
+        "name": "Sant Pau Recinte Modernista",
+        "lat": 41.4126927,
+        "lon": 2.1743347,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "opening_hours": "PH,Su 10:00-14:30; Nov-Mar: Mo-Sa 10:00-16:30; Apr-Oct: Mo-Sa 10:00-18:30; Jan 01,Jan 06,Dec 25: off",
+          "phone": "+34935537801",
+          "tourism": "museum",
+          "website": "https://santpaubarcelona.org/",
+          "wikidata": "Q507282",
+          "wikipedia": "ca:Hospital de la Santa Creu i Sant Pau"
+        },
+        "distance_km": 3.356,
+        "distance_score": 0.9264,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6585,
+        "cluster": 2,
+        "day": 3
+      },
+      {
+        "id": "osm:way/66713401",
+        "osm_type": "way",
+        "osm_id": "66713401",
+        "name": "Parc Güell",
+        "lat": 41.4142213,
+        "lon": 2.1516022,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          }
+        ],
+        "tags": {
+          "historic": "heritage",
+          "leisure": "park",
+          "opening_hours": "Jan 01-Mar 24,Oct 28-Dec 31: 08:30-18:15; Mar 25-Apr 29: 08:00-20:30; Apr 30-Aug 26: 08:00-21:30",
+          "tourism": "attraction",
+          "website": "https://www.parkguell.cat/",
+          "wikidata": "Q212867",
+          "wikipedia": "ca:Parc Güell"
+        },
+        "distance_km": 4.11,
+        "distance_score": 0.8219,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5105,
+        "importance_score": 0.8454,
+        "final_score": 0.648,
+        "cluster": 2,
+        "day": 3
+      },
+      {
+        "id": "osm:way/646004637",
+        "osm_type": "way",
+        "osm_id": "646004637",
+        "name": "Palau del Baró de Quadras",
+        "lat": 41.396656,
+        "lon": 2.1614,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          }
+        ],
+        "tags": {
+          "building": "public",
+          "historic": "yes",
+          "phone": "+34934678000",
+          "tourism": "attraction",
+          "website": "https://www.llull.cat/monografics/palaubaroquadras/catala/palau.cfm",
+          "wikidata": "Q2362262",
+          "wikipedia": "ca:Palau del Baró de Quadras"
+        },
+        "distance_km": 2.039,
+        "distance_score": 0.9999,
+        "interest_score": 0.3333,
+        "completeness_score": 0.4021,
+        "importance_score": 0.8454,
+        "final_score": 0.6442,
+        "cluster": 2,
+        "day": 3
+      },
+      {
+        "id": "osm:way/248742203",
+        "osm_type": "way",
+        "osm_id": "248742203",
+        "name": "Cosmocaixa",
+        "lat": 41.4125315,
+        "lon": 2.1315647,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "opening_hours": "Tu-Su 10:00-20:00; Dec 24,Dec 31,Jan 05: 10:00-18:00; Dec 25,Jan 01,Jan 06: off",
+          "phone": "+34 93 212 60 50",
+          "tourism": "museum",
+          "website": "https://cosmocaixa.es",
+          "wikidata": "Q2625747",
+          "wikipedia": "ca:CosmoCaixa Barcelona"
+        },
+        "distance_km": 5.05,
+        "distance_score": 0.6279,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6286,
+        "cluster": 2,
+        "day": 3
+      },
+      {
+        "id": "osm:node/4724895518",
+        "osm_type": "node",
+        "osm_id": "4724895518",
+        "name": "Museu i Centre d'Estudis de l'Esport Doctor Melcior Colet",
+        "lat": 41.393093,
+        "lon": 2.1481907,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "phone": "+34 934 19 22 32",
+          "tourism": "museum",
+          "website": "https://esport.gencat.cat/ca/secretaria_general_de_lesport/museu-i-centre-destudis-de-lesport-melcior-colet/",
+          "wikidata": "Q3064861",
+          "wikipedia": "ca:Museu i Centre d'Estudis de l'Esport Doctor Melcior Colet"
+        },
+        "distance_km": 2.678,
+        "distance_score": 0.9816,
+        "interest_score": 0.3333,
+        "completeness_score": 0.4021,
+        "importance_score": 0.8111,
+        "final_score": 0.6269,
+        "cluster": 2,
+        "day": 3
+      }
+    ],
+    "4": [
+      {
+        "id": "osm:relation/19658818",
+        "osm_type": "relation",
+        "osm_id": "19658818",
+        "name": "Castell de Montjuïc",
+        "lat": 41.3627047,
+        "lon": 2.1647847,
+        "matched_interests": [
+          "arte",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "castle"
+          }
+        ],
+        "tags": {
+          "contact:phone": "+34932564440",
+          "historic": "castle",
+          "opening_hours": "Nov 01-Feb 28 10:00-18:00; Mar 01-Oct 31 10:00-20:00",
+          "tourism": "attraction",
+          "website": "https://ajuntament.barcelona.cat/castelldemontjuic/",
+          "wikidata": "Q2500125",
+          "wikipedia": "ca:Castell de Montjuïc"
+        },
+        "distance_km": 2.436,
+        "distance_score": 0.9924,
+        "interest_score": 0.6667,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8454,
+        "final_score": 0.7638,
+        "cluster": 3,
+        "day": 4
+      },
+      {
+        "id": "osm:way/67917935",
+        "osm_type": "way",
+        "osm_id": "67917935",
+        "name": "Pavelló alemany",
+        "lat": 41.3705518,
+        "lon": 2.1499635,
+        "matched_interests": [
+          "arte",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "monument"
+          }
+        ],
+        "tags": {
+          "building": "yes",
+          "historic": "monument",
+          "opening_hours": "Mar-Oct: 10:00-20:00; Nov-Feb: 10:00-18:00",
+          "phone": "+34932151011",
+          "tourism": "attraction",
+          "website": "https://miesbcn.com/",
+          "wikidata": "Q807915",
+          "wikipedia": "ca:Pavelló alemany"
+        },
+        "distance_km": 2.628,
+        "distance_score": 0.9842,
+        "interest_score": 0.6667,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8454,
+        "final_score": 0.763,
+        "cluster": 3,
+        "day": 4
+      },
+      {
+        "id": "osm:node/8731194994",
+        "osm_type": "node",
+        "osm_id": "8731194994",
+        "name": "Museu de les Arts Escèniques",
+        "lat": 41.3717797,
+        "lon": 2.1576206,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "opening_hours": "Mo-Fr 09:30-18:30",
+          "phone": "+34932273900 x9648",
+          "tourism": "museum",
+          "website": "https://www.cdmae.cat/",
+          "wikidata": "Q634421",
+          "wikipedia": "ca:Centre de Documentació i Museu de les Arts Escèniques"
+        },
+        "distance_km": 2.019,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6659,
+        "cluster": 3,
+        "day": 4
+      },
+      {
+        "id": "osm:relation/3347844",
+        "osm_type": "relation",
+        "osm_id": "3347844",
+        "name": "Fundació Joan Miró",
+        "lat": 41.3686501,
+        "lon": 2.1598485,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "yes",
+          "opening_hours": "Tu-Su 10:00-19:00; Apr-Oct Tu-Sa 10:00-20:00; PH off",
+          "phone": "+34 934 43 94 70",
+          "tourism": "museum",
+          "website": "https://www.fmirobcn.org/",
+          "wikidata": "Q45275033",
+          "wikipedia": "ca:Fundació Joan Miró"
+        },
+        "distance_km": 2.113,
+        "distance_score": 0.9995,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6658,
+        "cluster": 3,
+        "day": 4
+      },
+      {
+        "id": "osm:relation/9589229",
+        "osm_type": "relation",
+        "osm_id": "9589229",
+        "name": "Museu d'Arqueologia de Catalunya",
+        "lat": 41.3697709,
+        "lon": 2.1576593,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "museum",
+          "contact:phone": "+34 934232149",
+          "opening_hours": "Mo off; Tu-Sa 09:30-19:00; Su 10:00-14:30; Jan 01,Dec 25,Dec 26 off",
+          "tourism": "museum",
+          "website": "http://www.macbarcelona.cat/",
+          "wikidata": "Q3366823",
+          "wikipedia": "ca:Museu d'Arqueologia de Catalunya"
+        },
+        "distance_km": 2.157,
+        "distance_score": 0.999,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6658,
+        "cluster": 3,
+        "day": 4
+      },
+      {
+        "id": "osm:way/118709755",
+        "osm_type": "way",
+        "osm_id": "118709755",
+        "name": "Museu Etnològic",
+        "lat": 41.3687654,
+        "lon": 2.1563254,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "yes",
+          "contact:phone": "+34932563484",
+          "opening_hours": "Tu-Sa 10:00-19:00; PH,Su 10:00-20:00",
+          "tourism": "museum",
+          "website": "https://www.barcelona.cat/museu-etnologic-culturesmon",
+          "wikidata": "Q9046827",
+          "wikipedia": "ca:Museu Etnològic i de Cultures del Món"
+        },
+        "distance_km": 2.314,
+        "distance_score": 0.996,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6655,
+        "cluster": 3,
+        "day": 4
+      },
+      {
+        "id": "osm:way/217475661",
+        "osm_type": "way",
+        "osm_id": "217475661",
+        "name": "CaixaForum Barcelona",
+        "lat": 41.3714827,
+        "lon": 2.1493553,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "yes",
+          "opening_hours": "Mo-Su 10:00-20:00; Jul-Aug: We 10:00-23:00; Dec 24,Dec 31,Jan 05: 10:00-18:00; Dec 25,Jan 01,Jan 06: off",
+          "phone": "+34934768600",
+          "tourism": "museum",
+          "website": "https://caixaforum.es/barcelona",
+          "wikidata": "Q960115",
+          "wikipedia": "ca:CaixaForum Barcelona"
+        },
+        "distance_km": 2.621,
+        "distance_score": 0.9846,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6643,
+        "cluster": 3,
+        "day": 4
+      },
+      {
+        "id": "osm:way/214435557",
+        "osm_type": "way",
+        "osm_id": "214435557",
+        "name": "Museu Olímpic i de l'Esport;Museu Olímpic i de l'Esport Joan Antoni Samaranch",
+        "lat": 41.3660266,
+        "lon": 2.1577122,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "yes",
+          "opening_hours": "Tu-Sa 10:00-18:00; Su,PH 10:00-14:30; Apr-Sep Tu-Sa 10:00-19:00; Jan 1 off; May 1 off; Dec 25 off; Dec 26 off",
+          "tourism": "museum",
+          "website": "https://www.museuolimpicbcn.cat/ca/",
+          "wikidata": "Q3820447",
+          "wikipedia": "ca:Museu Olímpic i de l'Esport Joan Antoni Samaranch"
+        },
+        "distance_km": 2.449,
+        "distance_score": 0.9919,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5105,
+        "importance_score": 0.8111,
+        "final_score": 0.6496,
+        "cluster": 3,
+        "day": 4
+      },
+      {
+        "id": "osm:way/43995751",
+        "osm_type": "way",
+        "osm_id": "43995751",
+        "name": "Museu Nacional d'Art de Catalunya",
+        "lat": 41.3683887,
+        "lon": 2.153478,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "museum",
+          "opening_hours": "Tu-Sa 10:00-18:00; Su 10:00-15:00; May-Sep: Tu-Sa 10:00-20:00",
+          "tourism": "museum",
+          "website": "https://www.museunacional.cat/",
+          "wikidata": "Q861252",
+          "wikipedia": "ca:Museu Nacional d'Art de Catalunya"
+        },
+        "distance_km": 2.523,
+        "distance_score": 0.9891,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5105,
+        "importance_score": 0.8111,
+        "final_score": 0.6493,
+        "cluster": 3,
+        "day": 4
+      },
+      {
+        "id": "osm:way/40547571",
+        "osm_type": "way",
+        "osm_id": "40547571",
+        "name": "Poble Espanyol",
+        "lat": 41.3686458,
+        "lon": 2.1485021,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "opening_hours": "Mo 10:00-20:00; Tu-Su 10:00-24:00; Jan 7-Feb 5 Tu-Th 10:00-20:00; Dec 25 10:00-14:00; Dec 26 10:00-24:00; Jan 1 13:00-24:00; Jan 6 10:00-20:00",
+          "tourism": "museum",
+          "website": "https://www.poble-espanyol.com/",
+          "wikidata": "Q1062480",
+          "wikipedia": "ca:Poble Espanyol de Barcelona"
+        },
+        "distance_km": 2.843,
+        "distance_score": 0.9716,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5105,
+        "importance_score": 0.8111,
+        "final_score": 0.6476,
+        "cluster": 3,
+        "day": 4
+      },
+      {
+        "id": "osm:way/126832508",
+        "osm_type": "way",
+        "osm_id": "126832508",
+        "name": "Font de la Plaça d'Espanya",
+        "lat": 41.3750433,
+        "lon": 2.1491623,
+        "matched_interests": [
+          "arte",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "attraction"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "monument"
+          }
+        ],
+        "tags": {
+          "amenity": "fountain",
+          "building": "yes",
+          "historic": "monument",
+          "natural": "water",
+          "tourism": "attraction",
+          "wikidata": "Q16268973",
+          "wikipedia": "ca:Font de la Plaça d'Espanya"
+        },
+        "distance_km": 2.475,
+        "distance_score": 0.991,
+        "interest_score": 0.6667,
+        "completeness_score": 0.0,
+        "importance_score": 0.8454,
+        "final_score": 0.6462,
+        "cluster": 3,
+        "day": 4
+      },
+      {
+        "id": "osm:node/5337055959",
+        "osm_type": "node",
+        "osm_id": "5337055959",
+        "name": "Camp Nou Experience",
+        "lat": 41.38039,
+        "lon": 2.1206365,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "opening_hours": "09:00-19:00; Dec 25,Jan 01 off",
+          "phone": "+34 902 18 99 00",
+          "tourism": "museum",
+          "website": "https://www.fcbarcelona.com/tour/buy-tickets",
+          "wikidata": "Q616238",
+          "wikipedia": "en:FC Barcelona Museum"
+        },
+        "distance_km": 4.715,
+        "distance_score": 0.7052,
+        "interest_score": 0.3333,
+        "completeness_score": 0.5876,
+        "importance_score": 0.8111,
+        "final_score": 0.6364,
+        "cluster": 3,
+        "day": 4
+      },
+      {
+        "id": "osm:node/3797211477",
+        "osm_type": "node",
+        "osm_id": "3797211477",
+        "name": "Refugi 307",
+        "lat": 41.3714368,
+        "lon": 2.1666274,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "building": "bunker",
+          "historic": "yes",
+          "tourism": "museum",
+          "website": "https://ajuntament.barcelona.cat/museuhistoria/muhba-refugi-307",
+          "wikidata": "Q6103595",
+          "wikipedia": "ca:Refugi 307"
+        },
+        "distance_km": 1.515,
+        "distance_score": 1.0,
+        "interest_score": 0.3333,
+        "completeness_score": 0.2903,
+        "importance_score": 0.8553,
+        "final_score": 0.6263,
+        "cluster": 3,
+        "day": 4
+      },
+      {
+        "id": "osm:node/4825413436",
+        "osm_type": "node",
+        "osm_id": "4825413436",
+        "name": "Museu Fran Daurel",
+        "lat": 41.3686387,
+        "lon": 2.1484798,
+        "matched_interests": [
+          "arte"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arte",
+            "key": "tourism",
+            "value": "museum"
+          }
+        ],
+        "tags": {
+          "phone": "+34 934 23 41 72",
+          "tourism": "museum",
+          "website": "https://www.fundaciofrandaurel.org",
+          "wikidata": "Q20949793",
+          "wikipedia": "ca:Museu Fran Daurel"
+        },
+        "distance_km": 2.845,
+        "distance_score": 0.9714,
+        "interest_score": 0.3333,
+        "completeness_score": 0.4021,
+        "importance_score": 0.8111,
+        "final_score": 0.6259,
+        "cluster": 3,
+        "day": 4
+      },
+      {
+        "id": "osm:way/195771604",
+        "osm_type": "way",
+        "osm_id": "195771604",
+        "name": "Palauet Albéniz",
+        "lat": 41.3674737,
+        "lon": 2.1559804,
+        "matched_interests": [
+          "arquitectura",
+          "historia"
+        ],
+        "matched_osm_filters": [
+          {
+            "interest": "arquitectura",
+            "key": "building",
+            "value": "palace"
+          },
+          {
+            "interest": "historia",
+            "key": "historic",
+            "value": "castle"
+          }
+        ],
+        "tags": {
+          "building": "palace",
+          "historic": "castle",
+          "wikidata": "Q3753144",
+          "wikipedia": "ca:Palauet Albéniz"
+        },
+        "distance_km": 2.433,
+        "distance_score": 0.9925,
+        "interest_score": 0.6667,
+        "completeness_score": 0.0,
+        "importance_score": 0.7981,
+        "final_score": 0.6251,
+        "cluster": 3,
+        "day": 4
+      }
+    ]
+  },
+  "source": "kmeans",
+  "metrics": {
+    "n_pois": 60,
+    "days_requested": 4,
+    "k_used": 4,
+    "inertia": 0.0063666337188905435,
+    "counts_per_cluster": [
+      31,
+      3,
+      11,
+      15
+    ],
+    "balance_std": 10.198039027185569,
+    "balance_cv": 0.679869268479038,
+    "balance_max_min_ratio": 10.333333333333334,
+    "silhouette": 0.5651588620120672,
+    "calinski_harabasz": 62.389299310620245,
+    "davies_bouldin": 0.6411007635984225
+  },
+  "meta": {
+    "k": 4,
+    "centers": [
+      [
+        41.38463360322581,
+        2.177720170967742
+      ],
+      [
+        41.41448113333333,
+        2.2095312333333332
+      ],
+      [
+        41.40119969090909,
+        2.1579604363636364
+      ],
+      [
+        41.36998326,
+        2.1530757333333335
+      ]
+    ],
+    "params": {
+      "init": "k-means++",
+      "n_init": 20,
+      "max_iter": 300,
+      "tol": 0.001,
+      "random_state": 42
+    }
+  }
+}

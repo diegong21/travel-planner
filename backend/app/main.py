@@ -25,7 +25,7 @@ from app.services.overpass_normalizer import normalize_overpass_elements
 from app.services.scoring_final import score_pois, sort_and_limit
 from app.models.poi_selection import POISelectionRequest, POISelectionResponse
 from app.services.trips import get_trip_pois, save_trip_pois_all, save_trip_pois_selected
-from app.services.clustering import cluster_pois_by_days
+from app.services.clustering import cluster_pois_by_days, save_clustering_experiment_file
 from app.services.schedule_optimizer import (
     reorder_days_by_proximity_to_center,
     optimize_routes_within_days,
@@ -34,7 +34,7 @@ from app.services.schedule_optimizer import (
 from app.models.trip_state import TripStateResponse
 from fastapi.middleware.cors import CORSMiddleware
 
-
+from datetime import datetime
 import logging
 logging.basicConfig(level=logging.INFO)
 
@@ -249,44 +249,106 @@ def put_trip_pois_selection(trip_id: str, payload: POISelectionRequest):
         "message": "Selección de POIs guardada correctamente",
     }
 
+from pydantic import BaseModel
+from typing import Optional, Union
+
+class KMeansParams(BaseModel):
+    init: Optional[str] = "k-means++"
+    n_init: Optional[Union[int, str]] = "auto"
+    max_iter: Optional[int] = 300
+    tol: Optional[float] = 1e-4
+    random_state: Optional[int] = 42
+    run_id: Optional[str] = None  # útil para trazar experimentos
 
 @app.post("/trip/{trip_id}/schedule/cluster")
-def cluster_schedule_endpoint(trip_id: str):
+def cluster_schedule_endpoint(trip_id: str, params: Optional[KMeansParams] = None):
+    # 1) Validaciones de existencia
     trip = get_trip_by_id(trip_id)
     if not trip:
         raise HTTPException(status_code=404, detail="Viaje no encontrado")
 
     doc = get_trip_pois(trip_id)
     if not doc:
-        raise HTTPException(status_code=409, detail="No hay POIs guardados. Llama primero a /trip/{trip_id}/pois")
+        raise HTTPException(
+            status_code=409,
+            detail="No hay POIs guardados. Llama primero a /trip/{trip_id}/pois",
+        )
 
     # Preferimos la selección final si existe
     pois = doc.get("pois_selected") or doc.get("pois") or []
     if not pois:
         raise HTTPException(status_code=409, detail="No hay POIs para agrupar")
 
-    days = int(trip.get("days", 1))
-    clustered = cluster_pois_by_days(pois, days=days)
+    # 2) Días
+    days = int(trip.get("days") or 1)
+    if days <= 0:
+        raise HTTPException(status_code=422, detail="El número de días debe ser >= 1")
 
-    # Construir estructura por días
+    # 3) Overrides (solo si el cliente envía params)
+    #    - exclude_none evita pasar None
+    #    - exclude={"run_id"} evita contaminar cluster_pois_by_days
+    overrides = (
+        params.model_dump(exclude_none=True, exclude={"run_id"})
+        if params is not None
+        else {}
+    )
+
+    # 4) Clustering
+    #    Nota: cluster_pois_by_days debe aplicar sus defaults internos (los óptimos) y luego overrides
+    result = cluster_pois_by_days(pois, days=days, **overrides)
+
+    clustered = result.get("pois", [])
+    metrics = result.get("metrics", {}) or {}
+    meta = result.get("meta", {}) or {}
+
+    # 5) Construir estructura por días (siempre 1..days)
     by_day = {str(d): [] for d in range(1, days + 1)}
-    for p in clustered:
-        by_day[str(p["day"])].append(p)
+    for poi in clustered:
+        day = int(poi.get("day", 1))
+        # Seguridad: si por cualquier razón day cae fuera de rango, lo clamp-eamos
+        if day < 1:
+            day = 1
+        elif day > days:
+            day = days
+        by_day[str(day)].append(poi)
 
+    counts = {str(d): len(by_day[str(d)]) for d in range(1, days + 1)}
+
+    # 6) Guardar schedule con trazabilidad (params + metrics)
     schedule = {
         "trip_id": trip_id,
         "days": days,
         "by_day": by_day,
+        "clustering": {
+            "algorithm": "kmeans",
+            "params": (meta.get("params") or overrides),  # preferimos lo que devuelve el clustering
+            "metrics": metrics,
+        },
     }
     save_trip_schedule(trip_id, schedule)
     set_trip_status(trip_id, "clustered")
 
+    # 7) Guardar experimento SOLO si estamos en modo experimento
+    #    (recomendado para no generar ruido en producción)
+    run_id = params.run_id if params is not None else None
+    if run_id:
+        save_clustering_experiment_file(
+            trip_id=trip_id,
+            algorithm="kmeans",
+            run_id=run_id,
+            metrics=metrics,
+            meta=meta,
+        )
+
+    # 8) Respuesta
     return {
         "trip_id": trip_id,
         "days": days,
-        "counts": {str(d): len(by_day[str(d)]) for d in range(1, days + 1)},
+        "counts": counts,
         "by_day": by_day,
         "source": "kmeans",
+        "metrics": metrics,
+        "meta": meta,
     }
 
 @app.post("/trip/{trip_id}/schedule/optimize")

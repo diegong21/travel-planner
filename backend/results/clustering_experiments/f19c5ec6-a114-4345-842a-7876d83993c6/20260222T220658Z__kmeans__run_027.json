@@ -1,0 +1,52 @@
+{
+  "trip_id": "f19c5ec6-a114-4345-842a-7876d83993c6",
+  "created_at": "20260222T220658Z",
+  "algorithm": "kmeans",
+  "run_id": "run_027",
+  "metrics": {
+    "n_pois": 60,
+    "days_requested": 4,
+    "k_used": 4,
+    "inertia": 0.0063787630365052545,
+    "counts_per_cluster": [
+      30,
+      15,
+      11,
+      4
+    ],
+    "balance_std": 9.513148795220223,
+    "balance_cv": 0.6342099196813482,
+    "balance_max_min_ratio": 7.5,
+    "silhouette": 0.5665661525127682,
+    "calinski_harabasz": 62.23517012440108,
+    "davies_bouldin": 0.6523091020413301
+  },
+  "meta": {
+    "k": 4,
+    "centers": [
+      [
+        41.38403586,
+        2.17737716
+      ],
+      [
+        41.36998326,
+        2.1530757333333335
+      ],
+      [
+        41.40119969090909,
+        2.1579604363636364
+      ],
+      [
+        41.411502325,
+        2.20415105
+      ]
+    ],
+    "params": {
+      "init": "k-means++",
+      "n_init": 20,
+      "max_iter": 300,
+      "tol": 0.0001,
+      "random_state": 2
+    }
+  }
+}
