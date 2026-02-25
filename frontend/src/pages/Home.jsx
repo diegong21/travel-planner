@@ -48,6 +48,10 @@ export default function Home() {
       setError("El número de días debe ser entre 1 y 7.");
       return;
     }
+    if (!selected || selected.length === 0) {
+      setError("Selecciona al menos un interés.");
+      return;
+    }
 
     try {
       setLoading(true);
